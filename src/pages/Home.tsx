@@ -604,168 +604,221 @@ export default function Home() {
       </section>
 
       {/* Free Tax & Financial Tools Section */}
-      <section id="tax-tools" className="py-12 md:py-16 bg-slate-900 text-white border-t-4 border-amber-500">
+      <section id="tax-tools" className="py-12 md:py-16 bg-slate-50/70 border-t border-orange-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6 md:mb-8">
-            <div className="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 text-amber-300 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
-              ⭐ 100% Free &amp; Updated for FY 2025-26 &amp; AY 2026-27
+          {/* Header Card in "Let's get you started" Theme */}
+          <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-[#FFF8F3] border border-orange-200/60 shadow-lg shadow-orange-950/5 px-6 py-10 sm:px-12 sm:py-12 text-center mb-8">
+            <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-30">
+              <svg
+                className="w-full h-full object-cover min-w-[800px]"
+                viewBox="0 0 1200 400"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="none"
+              >
+                {Array.from({ length: 14 }).map((_, i) => {
+                  const startY = 160 + i * 14;
+                  const midY1 = 240 + i * 12 - (i % 2 === 0 ? 24 : -16);
+                  const midY2 = 120 + i * 10;
+                  const endY = 20 + i * 20;
+                  return (
+                    <path
+                      key={i}
+                      d={`M -50 ${startY} C 300 ${midY1}, 750 ${midY2}, 1250 ${endY}`}
+                      stroke="#E86D24"
+                      strokeWidth="0.85"
+                      strokeOpacity={0.14 + (i % 5) * 0.04}
+                      fill="none"
+                    />
+                  );
+                })}
+              </svg>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3">
-              Free Financial &amp; Tax Calculation Tools
-            </h2>
-            <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
-              Accurate Indian Income Tax, HRA Exemption, GST, Capital Gains, and SIP Wealth calculators designed by Chartered Accountants.
-            </p>
+
+            <div className="relative z-10 max-w-3xl mx-auto">
+              <p className="text-[#E86D24] font-bold text-sm sm:text-base tracking-tight mb-2">
+                Updated for FY 2025-26 &amp; AY 2026-27
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                Free Financial &amp; Tax Calculation Tools
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Accurate Indian Income Tax, HRA Exemption, GST, Capital Gains, and SIP Wealth calculators designed by Chartered Accountants.
+              </p>
+            </div>
           </div>
-          
+
           {/* Tool Navigation Tabs */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8">
-            
-            <button 
+            <button
               type="button"
               onClick={() => setActiveCalculator('income-tax')}
-              className={`text-left p-4 rounded-xl border-2 transition-all group flex flex-col justify-between ${
-                activeCalculator === 'income-tax' 
-                  ? 'bg-slate-800 border-amber-400 ring-2 ring-amber-400/20 shadow-lg' 
-                  : 'bg-slate-800/60 border-slate-700 hover:border-slate-500 hover:bg-slate-800'
+              className={`text-left p-4 rounded-2xl border-2 transition-all group flex flex-col justify-between cursor-pointer ${
+                activeCalculator === 'income-tax'
+                  ? 'border-[#E86D24] bg-[#FFF8F3] shadow-md shadow-orange-500/10 ring-2 ring-[#E86D24]/20'
+                  : 'border-slate-200/80 bg-white hover:border-orange-200 hover:bg-orange-50/30'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-transform ${
-                  activeCalculator === 'income-tax' ? 'bg-amber-500 text-slate-950 scale-105' : 'bg-slate-700 text-amber-400 group-hover:scale-105'
-                }`}>
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                    activeCalculator === 'income-tax'
+                      ? 'bg-[#E86D24] text-white shadow-sm shadow-orange-500/20'
+                      : 'bg-orange-100 text-[#E86D24]'
+                  }`}
+                >
                   <Calculator className="w-5 h-5" />
                 </div>
-                {activeCalculator === 'income-tax' && (
-                  <span className="text-[10px] bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded-full">
-                    Active
-                  </span>
-                )}
               </div>
-              <h3 className={`font-bold text-sm sm:text-base mb-1 ${activeCalculator === 'income-tax' ? 'text-amber-400' : 'text-slate-100 group-hover:text-amber-300'}`}>
-                Income Tax (2026)
-              </h3>
-              <p className="text-[11px] text-slate-400 line-clamp-2">
-                New vs Old Regime comparison with ₹12.75L tax-free limit.
-              </p>
+              <div>
+                <h3
+                  className={`font-bold text-sm sm:text-base mb-1 ${
+                    activeCalculator === 'income-tax' ? 'text-[#E86D24]' : 'text-slate-900 group-hover:text-[#E86D24]'
+                  }`}
+                >
+                  Income Tax (2026)
+                </h3>
+                <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                  New vs Old Regime comparison with ₹12.75L tax-free limit.
+                </p>
+              </div>
             </button>
 
-            <button 
+            <button
               type="button"
               onClick={() => setActiveCalculator('hra')}
-              className={`text-left p-4 rounded-xl border-2 transition-all group flex flex-col justify-between ${
-                activeCalculator === 'hra' 
-                  ? 'bg-slate-800 border-amber-400 ring-2 ring-amber-400/20 shadow-lg' 
-                  : 'bg-slate-800/60 border-slate-700 hover:border-slate-500 hover:bg-slate-800'
+              className={`text-left p-4 rounded-2xl border-2 transition-all group flex flex-col justify-between cursor-pointer ${
+                activeCalculator === 'hra'
+                  ? 'border-[#E86D24] bg-[#FFF8F3] shadow-md shadow-orange-500/10 ring-2 ring-[#E86D24]/20'
+                  : 'border-slate-200/80 bg-white hover:border-orange-200 hover:bg-orange-50/30'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-transform ${
-                  activeCalculator === 'hra' ? 'bg-amber-500 text-slate-950 scale-105' : 'bg-slate-700 text-amber-400 group-hover:scale-105'
-                }`}>
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                    activeCalculator === 'hra'
+                      ? 'bg-[#E86D24] text-white shadow-sm shadow-orange-500/20'
+                      : 'bg-orange-100 text-[#E86D24]'
+                  }`}
+                >
                   <HomeIcon className="w-5 h-5" />
                 </div>
-                {activeCalculator === 'hra' && (
-                  <span className="text-[10px] bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded-full">
-                    Active
-                  </span>
-                )}
               </div>
-              <h3 className={`font-bold text-sm sm:text-base mb-1 ${activeCalculator === 'hra' ? 'text-amber-400' : 'text-slate-100 group-hover:text-amber-300'}`}>
-                HRA Exemption
-              </h3>
-              <p className="text-[11px] text-slate-400 line-clamp-2">
-                Section 10(13A) 3-rule formula for Metro &amp; Non-Metro cities.
-              </p>
+              <div>
+                <h3
+                  className={`font-bold text-sm sm:text-base mb-1 ${
+                    activeCalculator === 'hra' ? 'text-[#E86D24]' : 'text-slate-900 group-hover:text-[#E86D24]'
+                  }`}
+                >
+                  HRA Exemption
+                </h3>
+                <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                  Section 10(13A) 3-rule formula for Metro &amp; Non-Metro cities.
+                </p>
+              </div>
             </button>
 
-            <button 
+            <button
               type="button"
               onClick={() => setActiveCalculator('gst')}
-              className={`text-left p-4 rounded-xl border-2 transition-all group flex flex-col justify-between ${
-                activeCalculator === 'gst' 
-                  ? 'bg-slate-800 border-amber-400 ring-2 ring-amber-400/20 shadow-lg' 
-                  : 'bg-slate-800/60 border-slate-700 hover:border-slate-500 hover:bg-slate-800'
+              className={`text-left p-4 rounded-2xl border-2 transition-all group flex flex-col justify-between cursor-pointer ${
+                activeCalculator === 'gst'
+                  ? 'border-[#E86D24] bg-[#FFF8F3] shadow-md shadow-orange-500/10 ring-2 ring-[#E86D24]/20'
+                  : 'border-slate-200/80 bg-white hover:border-orange-200 hover:bg-orange-50/30'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-transform ${
-                  activeCalculator === 'gst' ? 'bg-amber-500 text-slate-950 scale-105' : 'bg-slate-700 text-amber-400 group-hover:scale-105'
-                }`}>
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                    activeCalculator === 'gst'
+                      ? 'bg-[#E86D24] text-white shadow-sm shadow-orange-500/20'
+                      : 'bg-orange-100 text-[#E86D24]'
+                  }`}
+                >
                   <Percent className="w-5 h-5" />
                 </div>
-                {activeCalculator === 'gst' && (
-                  <span className="text-[10px] bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded-full">
-                    Active
-                  </span>
-                )}
               </div>
-              <h3 className={`font-bold text-sm sm:text-base mb-1 ${activeCalculator === 'gst' ? 'text-amber-400' : 'text-slate-100 group-hover:text-amber-300'}`}>
-                GST Calculator
-              </h3>
-              <p className="text-[11px] text-slate-400 line-clamp-2">
-                Calculate GST Inclusive &amp; Exclusive with CGST/SGST/IGST.
-              </p>
+              <div>
+                <h3
+                  className={`font-bold text-sm sm:text-base mb-1 ${
+                    activeCalculator === 'gst' ? 'text-[#E86D24]' : 'text-slate-900 group-hover:text-[#E86D24]'
+                  }`}
+                >
+                  GST Calculator
+                </h3>
+                <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                  Calculate GST Inclusive &amp; Exclusive with CGST/SGST/IGST.
+                </p>
+              </div>
             </button>
 
-            <button 
+            <button
               type="button"
               onClick={() => setActiveCalculator('sip')}
-              className={`text-left p-4 rounded-xl border-2 transition-all group flex flex-col justify-between ${
-                activeCalculator === 'sip' 
-                  ? 'bg-slate-800 border-amber-400 ring-2 ring-amber-400/20 shadow-lg' 
-                  : 'bg-slate-800/60 border-slate-700 hover:border-slate-500 hover:bg-slate-800'
+              className={`text-left p-4 rounded-2xl border-2 transition-all group flex flex-col justify-between cursor-pointer ${
+                activeCalculator === 'sip'
+                  ? 'border-[#E86D24] bg-[#FFF8F3] shadow-md shadow-orange-500/10 ring-2 ring-[#E86D24]/20'
+                  : 'border-slate-200/80 bg-white hover:border-orange-200 hover:bg-orange-50/30'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-transform ${
-                  activeCalculator === 'sip' ? 'bg-amber-500 text-slate-950 scale-105' : 'bg-slate-700 text-amber-400 group-hover:scale-105'
-                }`}>
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                    activeCalculator === 'sip'
+                      ? 'bg-[#E86D24] text-white shadow-sm shadow-orange-500/20'
+                      : 'bg-orange-100 text-[#E86D24]'
+                  }`}
+                >
                   <TrendingUp className="w-5 h-5" />
                 </div>
-                {activeCalculator === 'sip' && (
-                  <span className="text-[10px] bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded-full">
-                    Active
-                  </span>
-                )}
               </div>
-              <h3 className={`font-bold text-sm sm:text-base mb-1 ${activeCalculator === 'sip' ? 'text-amber-400' : 'text-slate-100 group-hover:text-amber-300'}`}>
-                SIP &amp; Wealth
-              </h3>
-              <p className="text-[11px] text-slate-400 line-clamp-2">
-                Compound growth calculator with annual Step-up SIP.
-              </p>
+              <div>
+                <h3
+                  className={`font-bold text-sm sm:text-base mb-1 ${
+                    activeCalculator === 'sip' ? 'text-[#E86D24]' : 'text-slate-900 group-hover:text-[#E86D24]'
+                  }`}
+                >
+                  SIP &amp; Wealth
+                </h3>
+                <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                  Compound growth calculator with annual Step-up SIP.
+                </p>
+              </div>
             </button>
 
-            <button 
+            <button
               type="button"
               onClick={() => setActiveCalculator('capital-gains')}
-              className={`text-left p-4 rounded-xl border-2 transition-all group flex flex-col justify-between col-span-2 sm:col-span-1 ${
-                activeCalculator === 'capital-gains' 
-                  ? 'bg-slate-800 border-amber-400 ring-2 ring-amber-400/20 shadow-lg' 
-                  : 'bg-slate-800/60 border-slate-700 hover:border-slate-500 hover:bg-slate-800'
+              className={`text-left p-4 rounded-2xl border-2 transition-all group flex flex-col justify-between col-span-2 sm:col-span-1 cursor-pointer ${
+                activeCalculator === 'capital-gains'
+                  ? 'border-[#E86D24] bg-[#FFF8F3] shadow-md shadow-orange-500/10 ring-2 ring-[#E86D24]/20'
+                  : 'border-slate-200/80 bg-white hover:border-orange-200 hover:bg-orange-50/30'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-transform ${
-                  activeCalculator === 'capital-gains' ? 'bg-amber-500 text-slate-950 scale-105' : 'bg-slate-700 text-amber-400 group-hover:scale-105'
-                }`}>
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                    activeCalculator === 'capital-gains'
+                      ? 'bg-[#E86D24] text-white shadow-sm shadow-orange-500/20'
+                      : 'bg-orange-100 text-[#E86D24]'
+                  }`}
+                >
                   <PieChart className="w-5 h-5" />
                 </div>
-                {activeCalculator === 'capital-gains' && (
-                  <span className="text-[10px] bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded-full">
-                    Active
-                  </span>
-                )}
               </div>
-              <h3 className={`font-bold text-sm sm:text-base mb-1 ${activeCalculator === 'capital-gains' ? 'text-amber-400' : 'text-slate-100 group-hover:text-amber-300'}`}>
-                Capital Gains
-              </h3>
-              <p className="text-[11px] text-slate-400 line-clamp-2">
-                12.5% LTCG &amp; 20% STCG post-Budget 2024/2025/2026.
-              </p>
+              <div>
+                <h3
+                  className={`font-bold text-sm sm:text-base mb-1 ${
+                    activeCalculator === 'capital-gains' ? 'text-[#E86D24]' : 'text-slate-900 group-hover:text-[#E86D24]'
+                  }`}
+                >
+                  Capital Gains
+                </h3>
+                <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                  12.5% LTCG &amp; 20% STCG post-Budget 2024/2025/2026.
+                </p>
+              </div>
             </button>
-
           </div>
 
           {/* Active Calculator Render Area */}
