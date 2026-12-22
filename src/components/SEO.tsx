@@ -10,10 +10,10 @@ interface SEOProps {
   noindex?: boolean;
 }
 
-export default function SEO({ 
-  title = "Online ITR Filing India & GST Registration Jaipur | KarSeva", 
-  description = "File Income Tax Return (ITR) online across India and get fast-track GST registration in Jaipur with certified CAs. Maximum tax refund & 100% compliance.",
-  keywords = "Online ITR Filing India, GST Registration Jaipur, GST return filing Jaipur, CA in Vidyadhar Nagar Jaipur, best CA in Jaipur, company registration Jaipur, income tax return online, tax consultant near me, GST notice reply CA, trademark registration India, KarSeva",
+export default function SEO({
+  title = "KarSeva | CA in Vidyadhar Nagar Jaipur – GST, ITR & Trademark",
+  description = "Vidyadhar Nagar, Jaipur CA firm for GST registration (₹1,499), online ITR filing (₹499), company & trademark registration. Walk-in or WhatsApp +919783699635.",
+  keywords = "KarSeva, CA in Vidyadhar Nagar Jaipur, CA in Vidhyadhar Nagar, GST Registration Jaipur, GST office Vidyadhar Nagar Jaipur, Trademark Registration Jaipur, Online ITR Filing India, GST return filing Jaipur, company registration Jaipur, tax consultant near me",
   url = "https://karseva.in/",
   schema,
   noindex = false
@@ -22,7 +22,7 @@ export default function SEO({
     const staticTags = document.head.querySelectorAll('[data-static-seo="true"]');
     staticTags.forEach((tag) => tag.remove());
   }, []);
-  
+
   const localBusinessSchema = JSON.stringify({
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "AccountingService"],
@@ -42,7 +42,6 @@ export default function SEO({
     "areaServed": "IN"
   });
 
-  // High-performance unified Knowledge Graph schema structure favored by Google Search Engine
   const defaultSchema = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -69,7 +68,7 @@ export default function SEO({
         "@id": "https://karseva.in/#website",
         "url": "https://karseva.in",
         "name": "KarSeva",
-        "description": "E-file your Income Tax Returns and manage GST compliance easily with CA-assisted tax filing.",
+        "description": "KarSeva is a Jaipur-based Chartered Accountant & tax compliance firm in Vidyadhar Nagar offering GST registration, ITR filing, trademark registration, and company incorporation.",
         "publisher": {
           "@id": "https://karseva.in/#organization"
         },
@@ -85,34 +84,42 @@ export default function SEO({
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How to file ITR online in India?",
+            "name": "What is KarSeva?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can easily file your Income Tax Return (ITR) online in India through the KarSeva platform. Just select your applicable plan, upload your Form 16, and our expert CAs will prepare and e-file your ITR directly with the Income Tax Department to ensure maximum tax refund."
+              "text": "KarSeva is a Chartered Accountant and tax compliance firm headquartered at F51 Alankar Plaza, Central Spine, Vidyadhar Nagar, Jaipur (302039). We help businesses and individuals across Jaipur and India with GST registration, online ITR filing, trademark registration, company incorporation, and tax notice replies."
             }
           },
           {
             "@type": "Question",
-            "name": "Is CA assistance required for ITR filing?",
+            "name": "Which ITR form should I file if I have rental and coaching income?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "While you can file ITR yourself on the government portal, CA-assisted filing ensures 100% accuracy. A Chartered Accountant helps claim maximum tax deductions under sections like 80C, 80D, and HRA, and significantly reduces the risk of receiving a defective return notice from the IT department."
+              "text": "If you earn tuition/coaching income (business or profession) along with rental income from house property, you generally need to file ITR-4 (if opting for presumptive taxation u/s 44AD/44ADA with income up to ₹50 lakh and only one house property) or ITR-3 (if maintaining regular books of accounts, having more than one house property, capital gains, or turnover above presumptive limits)."
             }
           },
           {
             "@type": "Question",
-            "name": "When is GST Registration mandatory?",
+            "name": "How much does trademark registration cost in Jaipur with KarSeva?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GST Registration is legally mandatory for businesses involved in the intra-state supply of goods if their turnover exceeds ₹40 Lakhs (₹20 Lakhs for special category states). For service providers, the threshold is ₹20 Lakhs. It is also mandatory regardless of turnover for inter-state suppliers and e-commerce aggregators."
+              "text": "Trademark application filing (Form TM-A) with KarSeva starts at ₹1,999 professional fee plus government fees (₹4,500 for individuals, MSMEs, and startups with Udyam registration, or ₹9,000 for other entities). You can start using the ™ symbol right after filing."
             }
           },
           {
             "@type": "Question",
-            "name": "What is required for Private Limited Company Registration in India?",
+            "name": "How do I get GST registration for my online business or Jaipur shop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "To register a Private Limited Company, you need a minimum of 2 directors and 2 shareholders. Documents required include PAN cards, Aadhaar cards, bank statements of directors, and a utility bill for the registered office address. KarSeva handles the DIN, DSC, name approval, MOA, and AOA drafting process online."
+              "text": "GST registration is mandatory for selling on Amazon, Flipkart, or Meesho regardless of turnover, and for intra-state goods businesses crossing ₹40 lakh (₹20 lakh for services). KarSeva handles PAN/Aadhaar verification, address proof, and REG-01 filing from Vidyadhar Nagar, Jaipur for ₹1,499 with typical approval in 3 to 7 working days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is KarSeva's office near the GST office in Vidyadhar Nagar, Jaipur?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "KarSeva is located at F51 Alankar Plaza, Central Spine, Vidyadhar Nagar, Jaipur, Rajasthan 302039, open Monday to Saturday from 10:00 to 19:00. You can walk in for in-person GST, ITR, or notice support or call +919783699635."
             }
           }
         ]

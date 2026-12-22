@@ -116,124 +116,117 @@ export default function SEOLandingPage() {
       />
 
       {/* Hero Banner Area */}
-      <div className="bg-gradient-to-r from-[#1D3557] to-[#2E4A72] text-white py-12 sm:py-16">
+      <div className="bg-[#0F2537] text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Breadcrumb Navigation - SEO compliant */}
-          <nav className="flex items-center space-x-2 text-xs sm:text-sm text-slate-300 mb-6 bg-white/5 py-2 px-4 rounded-full w-fit">
-            <Link to="/" className="hover:text-white transition">Home</Link>
+          <nav className="flex items-center space-x-2 text-xs sm:text-sm text-slate-300 mb-6" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-[#FFB400] font-semibold">{pageData.pageTitle}</span>
+            <span className="text-[#E8891A] font-semibold">{pageData.pageTitle}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4 text-white">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4 text-white">
                 {pageData.pageTitle}
               </h1>
               <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
                 {pageData.introduction}
               </p>
             </div>
-            
-            <div className="lg:col-span-4 bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/10 text-center">
-              <h3 className="text-xl font-bold text-[#FFB400] mb-2">Need CA Assistance?</h3>
-              <p className="text-xs text-slate-300 mb-4">Talk directly to our expert Chartered Accountants located in Vidyadhar Nagar, Jaipur.</p>
+
+            <div className="lg:col-span-4 bg-white/10 p-6 rounded-2xl border border-white/15">
+              <h3 className="text-xl font-bold text-white mb-2">Need CA Assistance?</h3>
+              <p className="text-xs sm:text-sm text-slate-300 mb-5">
+                Speak directly with our Chartered Accountant team at Vidyadhar Nagar, Jaipur.
+              </p>
               <div className="flex flex-col gap-3">
-                <button 
+                <button
+                  type="button"
                   onClick={() => handleWhatsAppRedirect(pageData.pageTitle)}
-                  className="bg-[#FFB400] text-[#1D3557] py-2.5 px-4 rounded-lg font-bold hover:bg-[#e6a200] transition flex items-center justify-center gap-2 cursor-pointer shadow-md text-sm"
+                  className="bg-[#E86D24] hover:bg-[#D45E18] text-white py-3 px-4 rounded-xl font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer text-sm"
                 >
                   <MessageSquare className="w-4 h-4" /> Chat on WhatsApp
                 </button>
-                <a 
-                  href="tel:+919783699635" 
-                  className="bg-white/10 hover:bg-white/20 border border-white/20 text-white py-2.5 px-4 rounded-lg font-bold transition flex items-center justify-center gap-2 text-sm"
+                <a
+                  href="tel:+919783699635"
+                  className="bg-white/10 hover:bg-white/20 border border-white/20 text-white py-3 px-4 rounded-xl font-bold transition-colors flex items-center justify-center gap-2 text-sm"
                 >
                   <Phone className="w-4 h-4" /> Call +919783699635
                 </a>
               </div>
             </div>
           </div>
-
         </div>
       </div>
 
       {/* Main Content & Sidebar Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
           {/* Main Body Content */}
-          <article className="lg:col-span-8 bg-white p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-100">
+          <article className="lg:col-span-8 bg-white p-6 sm:p-10 rounded-2xl border border-slate-200/80">
             <div className="prose prose-slate max-w-none">
-              
-              {/* Dynamic Paragraphs */}
               {pageData.paragraphs.map((p, idx) => (
                 <p key={idx} className="text-slate-700 text-base sm:text-lg leading-relaxed mb-6">
                   {p}
                 </p>
               ))}
 
-              {/* Bullet Points with check icons */}
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-8 mb-6 border-l-4 border-[#FFB400] pl-3">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F2537] mt-8 mb-5 pb-2 border-b border-slate-200">
                 {pageData.bulletTitle}
               </h2>
               <ul className="space-y-3 mb-10 pl-0 list-none">
                 {pageData.bullets.map((bullet, idx) => (
                   <li key={idx} className="flex items-start gap-3 text-slate-700 text-sm sm:text-base">
-                    <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                     <span>{bullet}</span>
                   </li>
                 ))}
               </ul>
 
-              {/* Local Jaipur & Rajasthan Coverage Area Section for Local SEO */}
-              <div className="mt-8 mb-8 p-5 bg-blue-50/60 rounded-xl border border-blue-100">
-                <h3 className="font-bold text-[#1D3557] text-base mb-2 flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#FFB400]" />
-                  Local Jaipur &amp; Rajasthan Service Coverage Areas:
+              {/* Local Jaipur & Rajasthan Coverage Area */}
+              <div className="mt-8 mb-8 p-6 bg-[#FFF8F3] rounded-2xl border border-orange-200/70">
+                <h3 className="font-bold text-[#0F2537] text-base mb-2 flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#E86D24]" />
+                  Jaipur &amp; Rajasthan Areas Served
                 </h3>
-                <p className="text-xs text-slate-600 mb-3 leading-relaxed">
-                  Our Chartered Accountant office in Vidyadhar Nagar, Jaipur provides doorstep pickup, online verification, and instant CA advisory across all Jaipur districts and Rajasthan zones:
+                <p className="text-sm text-slate-600 mb-3 leading-relaxed">
+                  Visit our Vidyadhar Nagar (Vidhyadhar Nagar) office or request doorstep pickup &amp; online filing across:
                 </p>
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-[#1D3557]">
-                  {["Vidyadhar Nagar (302039)", "VKIA & Sikar Road (302013)", "Murlipura (302039)", "Shastri Nagar (302016)", "Ambabari (302039)", "Vaishali Nagar (302021)", "Mansarovar (302020)", "Malviya Nagar (302017)", "C-Scheme & Civil Lines (302001)", "Raja Park (302004)", "Jhotwara (302012)", "Sitapura Industrial Area (302022)", "Tonk Road & Pratap Nagar (302033)", "Ajmer Road (302026)"].map((area, idx) => (
-                    <span key={idx} className="bg-white px-2.5 py-1 rounded-full border border-blue-200/80 shadow-2xs">
-                      📍 {area}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+                  Vidyadhar Nagar (302039) · VKIA &amp; Sikar Road (302013) · Murlipura (302039) · Shastri Nagar (302016) · Ambabari (302039) · Vaishali Nagar (302021) · Mansarovar (302020) · Malviya Nagar (302017) · C-Scheme &amp; Civil Lines (302001) · Raja Park (302004) · Jhotwara (302012) · Sitapura Industrial Area (302022) · Tonk Road &amp; Pratap Nagar (302033) · Ajmer Road (302026)
+                </p>
               </div>
 
               {/* FAQ Section */}
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-10 mb-6 border-l-4 border-[#FFB400] pl-3">
-                Frequently Asked Questions (FAQs)
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F2537] mt-10 mb-5 pb-2 border-b border-slate-200">
+                Frequently Asked Questions
               </h2>
-              <div className="space-y-4 mb-8">
+              <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl mb-8 bg-white">
                 {pageData.faqs.map((faq, idx) => (
-                  <div key={idx} className="bg-slate-50 p-5 rounded-xl border border-slate-100">
-                    <h3 className="font-bold text-slate-900 text-base sm:text-lg flex items-start gap-2.5">
-                      <span className="text-[#FFB400] font-black">Q:</span>
+                  <div key={idx} className="p-5 sm:p-6">
+                    <h3 className="font-bold text-[#0F2537] text-base sm:text-lg">
                       {faq.question}
                     </h3>
-                    <p className="mt-2 text-slate-600 text-sm sm:text-base pl-6">
+                    <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
                       {faq.answer}
                     </p>
                   </div>
                 ))}
               </div>
-
             </div>
 
-            {/* Direct CTA Panel inside the Article */}
-            <div className="mt-10 bg-gradient-to-br from-[#1D3557] to-[#0F1E31] p-6 sm:p-8 rounded-xl text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+            {/* Direct CTA Panel */}
+            <div className="mt-10 bg-[#0F2537] p-6 sm:p-8 rounded-2xl text-white flex flex-col sm:flex-row items-center justify-between gap-6">
               <div>
-                <h3 className="text-xl font-bold text-[#FFB400]">Get Started in Minutes</h3>
-                <p className="text-sm text-slate-300 mt-1">Our certified Chartered Accountants are ready to process your files securely.</p>
+                <h3 className="text-xl font-extrabold text-white">Get Started in Minutes</h3>
+                <p className="text-sm text-slate-300 mt-1">
+                  Direct CA support from our Vidyadhar Nagar, Jaipur desk.
+                </p>
               </div>
-              <button 
+              <button
+                type="button"
                 onClick={() => handleWhatsAppRedirect(pageData.pageTitle)}
-                className="bg-[#FFB400] hover:bg-[#e6a200] text-[#1D3557] font-bold px-6 py-3 rounded-lg text-sm transition shrink-0 shadow-md flex items-center gap-2 cursor-pointer w-full sm:w-auto justify-center"
+                className="bg-[#E86D24] hover:bg-[#D45E18] text-white font-bold px-6 py-3 rounded-xl text-sm transition-colors shrink-0 flex items-center gap-2 cursor-pointer w-full sm:w-auto justify-center whitespace-nowrap"
               >
                 Get Online Assistance <ArrowRight className="w-4 h-4" />
               </button>
@@ -241,73 +234,82 @@ export default function SEOLandingPage() {
           </article>
 
           {/* Sidebar */}
-          <aside className="lg:col-span-4 space-y-8">
-            
-            {/* Business NAP (Name, Address, Phone) Card */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-              <h3 className="text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Local CA Office</h3>
+          <aside className="lg:col-span-4 space-y-6">
+            {/* Exact Business NAP Card */}
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/80">
+              <h3 className="text-lg font-extrabold text-[#0F2537] mb-4 pb-2 border-b border-slate-100">
+                Local CA Office
+              </h3>
               <div className="space-y-4 text-slate-600 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#FFB400] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#E86D24] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-slate-900 block font-bold">KarSeva</strong>
+                    <strong className="text-[#0F2537] block font-bold">KarSeva</strong>
                     F51 Alankar Plaza, Central Spine, Vidyadhar Nagar,<br />
                     Jaipur, Rajasthan 302039, IN
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-[#FFB400] shrink-0" />
-                  <div>
-                    <a href="tel:+919783699635" className="hover:text-[#FFB400] transition font-medium text-slate-900 block">+919783699635</a>
-                  </div>
+                  <Phone className="w-5 h-5 text-[#E86D24] shrink-0" />
+                  <a href="tel:+919783699635" className="hover:text-[#E86D24] transition-colors font-semibold text-[#0F2537]">
+                    +919783699635
+                  </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-[#FFB400] shrink-0" />
-                  <a href="mailto:Karsevaa2026@gmail.com" className="hover:text-[#FFB400] transition text-slate-900 truncate">Karsevaa2026@gmail.com</a>
+                  <Mail className="w-5 h-5 text-[#E86D24] shrink-0" />
+                  <a href="mailto:Karsevaa2026@gmail.com" className="hover:text-[#E86D24] transition-colors text-slate-800 truncate">
+                    Karsevaa2026@gmail.com
+                  </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-[#FFB400] shrink-0" />
-                  <span>Mo-Sa 10:00-19:00</span>
+                  <Calendar className="w-5 h-5 text-[#E86D24] shrink-0" />
+                  <span className="tabular-nums">Mo-Sa 10:00-19:00</span>
                 </div>
               </div>
             </div>
 
-            {/* Organic Dynamic Interlinks Sidebar */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-              <h3 className="text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">Related Tax Services</h3>
-              <ul className="space-y-3.5 list-none pl-0">
+            {/* Related Services */}
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/80">
+              <h3 className="text-lg font-extrabold text-[#0F2537] mb-4 pb-2 border-b border-slate-100">
+                Related Tax Services
+              </h3>
+              <ul className="space-y-3 list-none pl-0">
                 {relatedPages.map((page, idx) => (
                   <li key={idx} className="p-0">
-                    <Link 
-                      to={`/${page.slug}`} 
-                      className="group flex items-center justify-between text-slate-600 hover:text-[#1D3557] font-medium text-sm transition"
+                    <Link
+                      to={`/${page.slug}`}
+                      className="group flex items-center justify-between text-slate-700 hover:text-[#E86D24] font-medium text-sm transition-colors"
                     >
-                      <span className="group-hover:translate-x-1 transition-transform truncate pr-2">
-                        {page.pageTitle}
-                      </span>
-                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 group-hover:text-[#FFB400] transition" />
+                      <span className="truncate pr-2">{page.pageTitle}</span>
+                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 group-hover:text-[#E86D24] transition-colors" />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* General Pages Links */}
-            <div className="bg-gradient-to-br from-[#1D3557] to-[#162A45] text-slate-300 p-6 rounded-2xl text-center">
-              <h4 className="text-[#FFB400] font-bold mb-2 text-base">Quick Links</h4>
-              <p className="text-xs text-slate-400 mb-4">View our pricing models and learn about our 10-year journey of financial trust across India.</p>
-              <div className="flex justify-center gap-3">
-                <Link to="/pricing" className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-3.5 py-1.5 rounded transition">
-                  Pricing Plans
+            {/* Quick Links */}
+            <div className="bg-[#FFF8F3] border border-orange-200/70 p-6 rounded-2xl">
+              <h4 className="text-[#0F2537] font-extrabold mb-2 text-base">Transparent Pricing</h4>
+              <p className="text-xs sm:text-sm text-slate-600 mb-4">
+                Compare exact professional fees for GST, ITR, trademark, and company setup.
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                <Link
+                  to="/pricing"
+                  className="bg-[#E86D24] hover:bg-[#D45E18] text-white font-bold text-xs px-4 py-2 rounded-lg transition-colors"
+                >
+                  View Pricing
                 </Link>
-                <Link to="/about-us" className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-3.5 py-1.5 rounded transition">
-                  About Us
+                <Link
+                  to="/about-us"
+                  className="bg-white hover:bg-orange-50 border border-orange-200 text-[#0F2537] font-bold text-xs px-4 py-2 rounded-lg transition-colors"
+                >
+                  About KarSeva
                 </Link>
               </div>
             </div>
-
           </aside>
-
         </div>
       </div>
     </main>

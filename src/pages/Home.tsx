@@ -1,612 +1,723 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { CheckCircle2, FileText, TrendingUp, Briefcase, ShieldCheck, Building2, Receipt, FileSpreadsheet, Star, Award, Users, ThumbsUp, Calculator, Home as HomeIcon, Percent, PieChart, Landmark, BadgeCheck, Clock, FileCheck, Scissors, Headset, MapPin, Mail, Phone, ExternalLink, Settings, Eye } from 'lucide-react';
-import { GSTCalculator, SIPCalculator, HRACalculator, IncomeTaxCalculator, CapitalGainsCalculator } from '../components/Calculators';
-import heroImage from '../assets/images/indian_woman_phone_isolated_1779176340460.png';
+import {
+  CheckCircle2,
+  ArrowRight,
+  Phone,
+  MessageCircle,
+  MapPin,
+  Mail,
+  Clock,
+  ExternalLink,
+  Calculator,
+  Home as HomeIcon,
+  Percent,
+  TrendingUp,
+  PieChart,
+  ChevronDown,
+  ChevronUp,
+  ShieldCheck,
+  Building2,
+  FileText
+} from 'lucide-react';
+import {
+  GSTCalculator,
+  SIPCalculator,
+  HRACalculator,
+  IncomeTaxCalculator,
+  CapitalGainsCalculator
+} from '../components/Calculators';
 import SEO from '../components/SEO';
-import KarSevaPromoVideo from '../components/KarSevaPromoVideo';
 import GSTLeadHub from '../components/GSTLeadHub';
+import heroOfficeImg from '../assets/images/jaipur_ca_office_hero_1797691683828.jpg';
+import businessGstImg from '../assets/images/jaipur_business_gst_1797691684279.jpg';
+import startupAdvisoryImg from '../assets/images/jaipur_startup_advisory_1797691684632.jpg';
+
+type PricingCategory = 'gst' | 'itr' | 'business';
+
+interface PricingPlan {
+  name: string;
+  tagline: string;
+  price: string;
+  note: string;
+  features: string[];
+  ctaLabel: string;
+  whatsappService: string;
+  featured?: boolean;
+  link?: string;
+}
+
+const PRICING_PLANS: Record<PricingCategory, PricingPlan[]> = {
+  gst: [
+    {
+      name: 'New GST Registration',
+      tagline: 'Fast GSTIN for Jaipur shops, traders & online sellers.',
+      price: '₹1,499',
+      note: 'One-time fee',
+      features: [
+        'REG-01 preparation & HSN/SAC code selection',
+        'Aadhaar authentication & officer query reply',
+        'ARN tracking until GSTIN certificate approval'
+      ],
+      ctaLabel: 'Start GST Registration',
+      whatsappService: 'New GST Registration (₹1,499)',
+      link: '/gst-registration-vidyadhar-nagar-jaipur'
+    },
+    {
+      name: 'Monthly GST Returns',
+      tagline: 'GSTR-1 & GSTR-3B filing with ITC matching.',
+      price: '₹7,999',
+      note: 'Per year',
+      featured: true,
+      features: [
+        'Monthly or quarterly GSTR-1 & GSTR-3B filing',
+        'GSTR-2B Input Tax Credit reconciliation',
+        'Dedicated CA support & deadline reminders'
+      ],
+      ctaLabel: 'Get GST Return Plan',
+      whatsappService: 'Monthly GST Returns (₹7,999/yr)',
+      link: '/gst-return-filing-jaipur'
+    },
+    {
+      name: 'Nil GST Return Filing',
+      tagline: 'Keep inactive GSTIN active & avoid ₹50/day late fees.',
+      price: '₹1,999',
+      note: 'Per year',
+      features: [
+        'Timely monthly or QRMP Nil filings',
+        'Prevents suo-moto GSTIN cancellation',
+        'Annual filing confirmation receipts'
+      ],
+      ctaLabel: 'Book Nil Return Plan',
+      whatsappService: 'Nil GST Return Filing (₹1,999/yr)',
+      link: '/gst-registration-services-jaipur'
+    }
+  ],
+  itr: [
+    {
+      name: 'Salaried Individual ITR',
+      tagline: 'Form 16, bank interest, FD & HRA deduction review.',
+      price: '₹499',
+      note: 'Flat CA fee',
+      features: [
+        'Single or multiple Form 16 reconciliation',
+        'AIS, TIS & Form 26AS cross-verification',
+        'Old vs New regime comparison for max refund'
+      ],
+      ctaLabel: 'File Salaried ITR',
+      whatsappService: 'Salaried Individual ITR (₹499)',
+      link: '/income-tax-filing-for-salaried-employees-online-india'
+    },
+    {
+      name: 'Capital Gains & Crypto',
+      tagline: 'Shares, Mutual Funds, property sale & VDA tax.',
+      price: '₹1,499',
+      note: 'Flat CA fee',
+      featured: true,
+      features: [
+        'Includes all Salaried ITR checks',
+        'STCG, LTCG & dividend schedule preparation',
+        'Broker P&L & crypto transaction reporting'
+      ],
+      ctaLabel: 'File Capital Gains ITR',
+      whatsappService: 'Capital Gains & Crypto ITR (₹1,499)',
+      link: '/itr-filing-jaipur'
+    },
+    {
+      name: 'Business, Coaching & Rental',
+      tagline: 'Freelancers, tuition centers, shopkeepers & F&O.',
+      price: '₹2,499',
+      note: 'Flat CA fee',
+      features: [
+        'ITR-3 / ITR-4 selection for rental + coaching income',
+        'Presumptive tax (44AD / 44ADA) optimization',
+        'Balance sheet & P&L statement preparation'
+      ],
+      ctaLabel: 'File Business ITR',
+      whatsappService: 'Business & Rental Coaching ITR (₹2,499)',
+      link: '/itr-filing-for-freelancers-india'
+    }
+  ],
+  business: [
+    {
+      name: 'Trademark Registration',
+      tagline: 'Protect your brand name, logo & slogan in Jaipur.',
+      price: '₹1,999',
+      note: '+ Govt fees',
+      featured: true,
+      features: [
+        'IP India class & availability search',
+        'Form TM-A drafting & online filing',
+        'Use the ™ symbol immediately after filing'
+      ],
+      ctaLabel: 'Register Trademark',
+      whatsappService: 'Trademark Registration Jaipur (₹1,999 + Govt fees)',
+      link: '/trademark-registration-jaipur'
+    },
+    {
+      name: 'Private Limited Company',
+      tagline: 'End-to-end MCA SPICe+ incorporation for startups.',
+      price: '₹7,999',
+      note: '+ Govt fees',
+      features: [
+        'DIN & Class 3 DSC for 2 directors',
+        'Name approval, MOA, AOA drafting',
+        'COI, PAN, TAN & bank account support'
+      ],
+      ctaLabel: 'Incorporate Pvt Ltd',
+      whatsappService: 'Private Limited Company Registration (₹7,999 + Govt fees)',
+      link: '/private-limited-company-registration-online-india'
+    },
+    {
+      name: 'LLP Registration',
+      tagline: 'Flexible partnership with limited liability protection.',
+      price: '₹4,999',
+      note: '+ Govt fees',
+      features: [
+        'DIN & DSC for 2 designated partners',
+        'Custom LLP Agreement drafting',
+        'Certificate of Incorporation & PAN/TAN'
+      ],
+      ctaLabel: 'Register LLP',
+      whatsappService: 'LLP Registration (₹4,999 + Govt fees)',
+      link: '/llp-registration-online-india'
+    }
+  ]
+};
+
+const JAIPUR_GUIDES = [
+  {
+    kicker: 'Brand Protection · Jaipur',
+    title: 'Trademark Registration in Jaipur: Cost, Classes & TM-A Filing',
+    summary: 'Complete fee breakup (₹1,999 professional fee + govt fee), IP India class selection, and objection support for Jaipur brands.',
+    to: '/trademark-registration-jaipur'
+  },
+  {
+    kicker: 'E-Commerce · GST',
+    title: 'How to Get a GST Number for an Online Business',
+    summary: 'Mandatory rules for Amazon, Flipkart & Meesho sellers, documents required, and step-by-step REG-01 approval timeline.',
+    to: '/how-to-get-gst-number-for-online-business'
+  },
+  {
+    kicker: 'Local Office · Vidyadhar Nagar',
+    title: 'CA in Vidyadhar Nagar (Vidhyadhar Nagar), Jaipur',
+    summary: 'Visit our office at F51 Alankar Plaza, Central Spine for personal ITR, business accounting, tax audits, and notice replies.',
+    to: '/ca-in-vidyadhar-nagar-jaipur'
+  },
+  {
+    kicker: 'GST Support · Jaipur 302039',
+    title: 'GST Registration & Office Support in Vidyadhar Nagar',
+    summary: 'Local guidance for new GSTIN applications, physical verification clarifications, and GST office documentation in Vidyadhar Nagar.',
+    to: '/gst-registration-vidyadhar-nagar-jaipur'
+  },
+  {
+    kicker: 'Income Tax · Refunds',
+    title: 'How to Check Your ITR Refund Status Online',
+    summary: 'Track refund status via PAN on the e-Filing portal and fix failed or adjusted refunds with a pre-validated bank account.',
+    to: '/how-to-check-itr-refund-status-online'
+  },
+  {
+    kicker: 'ITR Filing · Jaipur',
+    title: 'ITR Filing for Salaried, Rental & Coaching Income',
+    summary: 'Understand whether to file ITR-3 or ITR-4 when combining tuition/coaching earnings with rental property income.',
+    to: '/itr-filing-jaipur'
+  }
+];
+
+const FAQS = [
+  {
+    question: 'What is KarSeva?',
+    answer:
+      'KarSeva is a Chartered Accountant and tax compliance firm headquartered at F51 Alankar Plaza, Central Spine, Vidyadhar Nagar, Jaipur (Rajasthan 302039). We serve local businesses, traders, coaching institutes, startups, and salaried professionals across Jaipur and India with GST registration, online ITR filing, trademark registration, company incorporation, and tax notice replies.'
+  },
+  {
+    question: 'Which ITR form should I file if I have rental and coaching income?',
+    answer:
+      'Coaching or tuition income counts as business/professional income, while rent counts as income from house property. File ITR-4 (Sugam) if you opt for presumptive taxation under Section 44AD/44ADA, your total income is up to ₹50 lakh, and you have income from only one house property. File ITR-3 if you maintain regular books of accounts, earn rent from multiple properties, have capital gains, or exceed presumptive limits.'
+  },
+  {
+    question: 'How much does trademark registration cost in Jaipur?',
+    answer:
+      'With KarSeva, professional filing for Form TM-A starts at ₹1,999 per class plus official government fees (₹4,500 for individuals, MSME/Udyam holders, and startups; ₹9,000 for companies without Udyam). We run a conflict search first and handle objection responses as well.'
+  },
+  {
+    question: 'How do I get a GST number for my online business or Jaipur shop?',
+    answer:
+      'GST registration is compulsory from day one for selling on Amazon, Flipkart, or Meesho regardless of turnover. For offline intra-state businesses, it is required above ₹40 lakh turnover for goods (₹20 lakh for services). Share PAN, Aadhaar, bank details, and business address proof — KarSeva files REG-01 for ₹1,499 with typical approval in 3 to 7 working days.'
+  },
+  {
+    question: 'Where is KarSeva located near the GST office in Vidyadhar Nagar (Vidhyadhar Nagar), Jaipur?',
+    answer:
+      'Our walk-in office is at F51 Alankar Plaza, Central Spine, Vidyadhar Nagar, Jaipur, Rajasthan 302039, open Monday to Saturday from 10:00 to 19:00. We assist clients across Vidyadhar Nagar, VKIA, Sikar Road, Murlipura, Shastri Nagar, Vaishali Nagar, Mansarovar, and C-Scheme. Call +919783699635 for directions or document pickup.'
+  },
+  {
+    question: 'How can I check my ITR refund status online?',
+    answer:
+      'Log in to the Income Tax e-Filing portal, go to e-File → Income Tax Returns → View Filed Returns, and check the status for your Assessment Year. Make sure your return is e-verified and your bank account is pre-validated. If your refund shows as failed or adjusted, our CA team can help raise a reissue or rectification request.'
+  }
+];
+
+const JAIPUR_AREAS = [
+  'Vidyadhar Nagar',
+  'VKIA & Sikar Road',
+  'Murlipura',
+  'Shastri Nagar',
+  'Ambabari',
+  'Vaishali Nagar',
+  'Mansarovar',
+  'Malviya Nagar',
+  'C-Scheme',
+  'Raja Park',
+  'Jhotwara',
+  'Sitapura Industrial Area'
+];
 
 export default function Home() {
+  const [activePricing, setActivePricing] = useState<PricingCategory>('gst');
   const [activeCalculator, setActiveCalculator] = useState<string>('income-tax');
-  const [isDesktop, setIsDesktop] = useState(true);
-  const [isFormSubmitted, setIsFormSubmitted] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number>(0);
 
-  useEffect(() => {
-    const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  // Callback form state (wired to WhatsApp so zero leads are lost)
+  const [cbName, setCbName] = useState('');
+  const [cbPhone, setCbPhone] = useState('');
+  const [cbArea, setCbArea] = useState('Vidyadhar Nagar, Jaipur');
+  const [cbService, setCbService] = useState('GST Registration (₹1,499)');
+  const [cbError, setCbError] = useState('');
+  const [cbSubmitted, setCbSubmitted] = useState(false);
 
   const handleWhatsAppRedirect = (planName?: string) => {
     const text = encodeURIComponent(
-      planName 
-        ? `Hello KarSeva! I'm interested in your "${planName}" plan. Please guide me through the steps, required documents, and payment.` 
-        : 'Hello KarSeva! I am looking for online tax filing and business compliance assistance. Please connect me with a tax expert.'
+      planName
+        ? `Hello KarSeva! I'm interested in "${planName}". Please share the fees, document list, and timeline.`
+        : 'Hello KarSeva! I am looking for a CA in Jaipur for GST, ITR, or trademark registration. Please guide me.'
     );
-    window.open(`https://wa.me/919783699635?text=${text}`, '_blank');
+    window.open(`https://wa.me/919783699635?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
+  const handleCallbackSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanedPhone = cbPhone.replace(/\D/g, '');
+    if (cbName.trim().length < 2) {
+      setCbError('Please enter your name.');
+      return;
+    }
+    if (cleanedPhone.length < 10) {
+      setCbError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+    setCbError('');
+    setCbSubmitted(true);
+
+    const msg = encodeURIComponent(
+      `Hello KarSeva Jaipur!\n\nName: ${cbName.trim()}\nPhone: ${cbPhone.trim()}\nArea: ${cbArea.trim() || 'Jaipur'}\nService: ${cbService}\n\nPlease call me back with details.`
+    );
+    window.open(`https://wa.me/919783699635?text=${msg}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const currentPlans = PRICING_PLANS[activePricing];
+
   return (
-    <main className="flex-grow">
-      <SEO 
-        title="Online ITR Filing India & GST Registration Jaipur | KarSeva"
-        description="File Income Tax Return (ITR) online across India and get fast-track GST registration in Jaipur with certified CAs. Maximum tax refund & 100% compliance."
-        keywords="Online ITR Filing India, GST Registration Jaipur, fast track GST registration, GST return filing Jaipur, CA in Vidyadhar Nagar Jaipur, best CA in Jaipur, company registration Jaipur, income tax return online, tax consultant near me, GST notice reply CA, KarSeva"
+    <main className="flex-grow bg-white">
+      <SEO
+        title="KarSeva | CA in Vidyadhar Nagar Jaipur – GST, ITR & Trademark"
+        description="Vidyadhar Nagar, Jaipur CA firm for GST registration (₹1,499), online ITR filing (₹499), company & trademark registration. Walk-in or WhatsApp +919783699635."
+        keywords="KarSeva, CA in Vidyadhar Nagar Jaipur, CA in Vidhyadhar Nagar, GST Registration Jaipur, GST office Vidyadhar Nagar Jaipur, Trademark Registration Jaipur, Online ITR Filing India, GST return filing Jaipur, company registration Jaipur, tax consultant near me"
         url="https://karseva.in/"
       />
-      {/* ClearTax-like Hero Section */}
-      <section className="bg-white relative pb-6 md:pb-8 lg:pb-10 overflow-visible">
-        <div className="absolute inset-0 bg-white z-0"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-4 items-center">
-            {/* Left Content */}
-            <motion.div 
-              initial={isDesktop ? { opacity: 0, x: -50 } : false}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="flex flex-col items-start text-left space-y-6 md:space-y-8 relative z-10 w-full max-w-2xl pt-2 md:pt-6 lg:pt-8"
+
+      {/* 1. HERO SECTION — Authoritative Jaipur CA Advisory Split */}
+      <section className="bg-white pt-8 pb-12 lg:pt-12 lg:pb-16 border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            {/* Left Proposition Column */}
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
+              <p className="text-sm font-bold text-[#E86D24] tracking-tight">
+                Vidyadhar Nagar, Jaipur · Direct CA Advisory
+              </p>
+
+              <h1 className="text-[clamp(2.2rem,4vw,3.5rem)] font-extrabold text-[#0F2537] leading-[1.1] tracking-tight">
+                Online ITR Filing India &amp; GST Registration Jaipur
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                Skip call centers and online delays. Meet our Chartered Accountant team at Alankar Plaza, Vidyadhar Nagar — or share documents on WhatsApp for GST registration, ITR filing, and trademark registration.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleWhatsAppRedirect('Jaipur CA Consultation')}
+                  className="bg-[#E86D24] hover:bg-[#D45E18] text-white font-bold px-7 py-3.5 rounded-xl text-base inline-flex items-center justify-center gap-2 shadow-md shadow-orange-600/15 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Chat on WhatsApp</span>
+                </button>
+                <a
+                  href="tel:+919783699635"
+                  className="border border-slate-300 hover:border-[#0F2537] text-[#0F2537] font-bold px-6 py-3.5 rounded-xl text-base inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>+919783699635</span>
+                </a>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600 font-medium">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-[#E86D24]" />
+                  F51 Alankar Plaza, Central Spine
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-4 h-4 text-[#E86D24]" />
+                  Mo-Sa 10:00-19:00
+                </span>
+              </div>
+            </div>
+
+            {/* Right Editorial Photography */}
+            <div className="lg:col-span-6">
+              <div className="relative h-full min-h-[280px] sm:min-h-[380px] rounded-3xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-lg shadow-slate-200/50">
+                <img
+                  src={heroOfficeImg}
+                  alt="Senior Chartered Accountant consulting with a business owner at KarSeva office in Jaipur"
+                  fetchPriority="high"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F2537]/85 via-[#0F2537]/40 to-transparent p-6 sm:p-8 text-white">
+                  <p className="text-sm font-bold">In-person walk-ins welcome across Jaipur</p>
+                  <p className="text-xs sm:text-sm text-slate-200 mt-0.5">
+                    GST, Income Tax, Trademark &amp; Notice Replies handled under one roof.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Full-Width Flat-Fee Trust Strip */}
+          <div className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div>
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#0F2537] tabular-nums">₹499</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">Salaried ITR filing with AIS/26AS check</p>
+            </div>
+            <div>
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#0F2537] tabular-nums">₹1,499</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">New GST registration in 3–7 working days</p>
+            </div>
+            <div>
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#0F2537] tabular-nums">₹1,999</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">Trademark TM-A filing (+ govt fees)</p>
+            </div>
+            <div>
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#0F2537] tabular-nums">1-on-1</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">Direct CA access in Jaipur or online</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. CORE SERVICES — Editorial Capabilities & Authentic Photography */}
+      <section id="services" className="py-16 lg:py-20 bg-slate-50/70 border-b border-slate-200/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-12">
+            <p className="text-sm font-bold text-[#E86D24] mb-2">Jaipur CA &amp; Compliance Practice</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2537] tracking-tight">
+              Built for Jaipur businesses, traders &amp; growing founders
+            </h2>
+            <p className="text-slate-600 mt-3 text-base leading-relaxed">
+              Clear pricing, real accountability, and local representation when tax officers send a query or notice.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left Feature Block 1: GST & Retail/E-Commerce */}
+            <div className="lg:col-span-6 bg-white rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col">
+              <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
+                <img
+                  src={businessGstImg}
+                  alt="Jaipur retail and e-commerce business owner reviewing GST compliance documents"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between">
+                <div>
+                  <p className="text-xs font-bold text-[#E86D24] mb-2">01 · GST &amp; Indirect Tax</p>
+                  <h3 className="text-2xl font-extrabold text-[#0F2537] mb-3">
+                    GST Registration, Returns &amp; Notice Replies
+                  </h3>
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                    Whether you run a shop in Vidyadhar Nagar, a factory in VKIA, or sell on Amazon, Flipkart &amp; Meesho, we file clean REG-01 applications, reconcile GSTR-2B credits monthly, and reply to ASMT-10/DRC notices promptly.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-100">
+                  <Link
+                    to="/gst-registration-services-jaipur"
+                    className="text-sm font-bold text-[#0F2537] hover:text-[#E86D24] inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    GST Registration Jaipur <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/how-to-get-gst-number-for-online-business"
+                    className="text-sm font-semibold text-slate-600 hover:text-[#E86D24] inline-flex items-center gap-1 transition-colors"
+                  >
+                    Online Seller Guide
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Feature Block 2: Trademark & Company Incorporation */}
+            <div className="lg:col-span-6 bg-white rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col">
+              <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
+                <img
+                  src={startupAdvisoryImg}
+                  alt="Jaipur startup founders reviewing trademark and company registration documents"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between">
+                <div>
+                  <p className="text-xs font-bold text-[#E86D24] mb-2">02 · Trademark &amp; Incorporation</p>
+                  <h3 className="text-2xl font-extrabold text-[#0F2537] mb-3">
+                    Trademark Registration &amp; Company Setup in Jaipur
+                  </h3>
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                    Stop competitors from copying your brand name or logo. We run IP India trademark searches, file Form TM-A so you can use ™ quickly, and incorporate Private Limited companies, LLPs, and OPCs with complete MCA compliance.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-100">
+                  <Link
+                    to="/trademark-registration-jaipur"
+                    className="text-sm font-bold text-[#0F2537] hover:text-[#E86D24] inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    Trademark Registration Jaipur <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/company-registration-jaipur"
+                    className="text-sm font-semibold text-slate-600 hover:text-[#E86D24] inline-flex items-center gap-1 transition-colors"
+                  >
+                    Company Setup
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Horizontal Secondary Services Strip (No Card-Soup) */}
+          <div className="mt-8 grid md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p className="text-xs font-bold text-[#E86D24] mb-1.5">03 · Income Tax Filing &amp; Refunds</p>
+                <h3 className="text-xl font-extrabold text-[#0F2537] mb-2">
+                  ITR for Salaried, Rental, Coaching &amp; Capital Gains
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                  Accurate filing of ITR-1, ITR-2, ITR-3, and ITR-4 with AIS/TIS verification, Old vs New regime optimization, and follow-up support if your refund is delayed or adjusted.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 text-sm">
+                <Link to="/itr-filing-jaipur" className="font-bold text-[#0F2537] hover:text-[#E86D24] inline-flex items-center gap-1">
+                  ITR Filing Jaipur <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link to="/how-to-check-itr-refund-status-online" className="font-semibold text-slate-600 hover:text-[#E86D24]">
+                  Check Refund Status
+                </Link>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p className="text-xs font-bold text-[#E86D24] mb-1.5">04 · Local Office &amp; Notice Defense</p>
+                <h3 className="text-xl font-extrabold text-[#0F2537] mb-2">
+                  Face-to-Face CA Support in Vidyadhar Nagar
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                  Need help with a defective return, GST cancellation revocation (REG-21), or tax audit? Meet our senior team directly at Alankar Plaza — serving businesses across Vidyadhar Nagar and all Jaipur industrial zones.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 text-sm">
+                <Link to="/ca-in-vidyadhar-nagar-jaipur" className="font-bold text-[#0F2537] hover:text-[#E86D24] inline-flex items-center gap-1">
+                  CA in Vidyadhar Nagar <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link to="/gst-notice-reply-assistance-india" className="font-semibold text-slate-600 hover:text-[#E86D24]">
+                  Notice Reply Help
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. TRANSPARENT PRICING — Unified Interactive Category Switcher */}
+      <section id="itr-filing" className="py-16 lg:py-20 bg-white border-b border-slate-100">
+        <div id="gst-services" />
+        <div id="company-registration" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="max-w-xl">
+              <p className="text-sm font-bold text-[#E86D24] mb-2">Transparent Flat Fees</p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2537] tracking-tight">
+                Simple pricing before we start
+              </h2>
+              <p className="text-slate-600 mt-2 text-base">
+                Compare exact professional fees up front. Government fees (where applicable) are shown clearly at actuals.
+              </p>
+            </div>
+
+            {/* Interactive Segmented Control */}
+            <div className="inline-flex items-center gap-1 p-1.5 bg-[#FFF8F3] border border-orange-200/70 rounded-xl self-start">
+              <button
+                type="button"
+                onClick={() => setActivePricing('gst')}
+                className={`px-4 py-2 text-sm font-bold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activePricing === 'gst'
+                    ? 'bg-[#E86D24] text-white shadow-sm'
+                    : 'text-slate-700 hover:text-[#0F2537]'
+                }`}
+              >
+                GST Services
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePricing('itr')}
+                className={`px-4 py-2 text-sm font-bold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activePricing === 'itr'
+                    ? 'bg-[#E86D24] text-white shadow-sm'
+                    : 'text-slate-700 hover:text-[#0F2537]'
+                }`}
+              >
+                ITR Filing
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePricing('business')}
+                className={`px-4 py-2 text-sm font-bold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activePricing === 'business'
+                    ? 'bg-[#E86D24] text-white shadow-sm'
+                    : 'text-slate-700 hover:text-[#0F2537]'
+                }`}
+              >
+                Trademark &amp; Company
+              </button>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {currentPlans.map((plan) => (
+              <div
+                key={plan.name}
+                className={`rounded-2xl p-7 flex flex-col justify-between transition-shadow ${
+                  plan.featured
+                    ? 'bg-[#FFF8F3] border-2 border-[#E86D24] shadow-md shadow-orange-500/10'
+                    : 'bg-white border border-slate-200 hover:shadow-md'
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-2">
+                    <h3 className="text-xl font-extrabold text-[#0F2537]">{plan.name}</h3>
+                    {plan.featured && (
+                      <span className="text-xs font-bold text-[#E86D24] whitespace-nowrap">Most chosen</span>
+                    )}
+                  </div>
+                  <p className="text-sm text-slate-600 mb-6 min-h-[40px]">{plan.tagline}</p>
+
+                  <div className="mb-6 pb-6 border-b border-slate-200/80">
+                    <span className="text-3xl font-extrabold text-[#0F2537] tabular-nums">{plan.price}</span>
+                    <span className="text-sm text-slate-500 ml-2">{plan.note}</span>
+                  </div>
+
+                  <ul className="space-y-3 mb-8">
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => handleWhatsAppRedirect(plan.whatsappService)}
+                    className={`w-full font-bold py-3 px-4 rounded-xl text-sm transition-colors cursor-pointer ${
+                      plan.featured
+                        ? 'bg-[#E86D24] hover:bg-[#D45E18] text-white'
+                        : 'bg-[#0F2537] hover:bg-[#1D3557] text-white'
+                    }`}
+                  >
+                    {plan.ctaLabel}
+                  </button>
+                  {plan.link && (
+                    <Link
+                      to={plan.link}
+                      className="block text-center text-xs font-semibold text-slate-600 hover:text-[#E86D24] transition-colors"
+                    >
+                      View documents &amp; details
+                    </Link>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              to="/pricing"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F2537] hover:text-[#E86D24] transition-colors"
             >
-              
-              {/* Top Badge */}
-              <motion.div 
-                initial={isDesktop ? { opacity: 0, y: 20 } : false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-                className="flex items-center bg-white rounded-full p-1 pr-4 shadow-sm border border-slate-100/50 backdrop-blur w-fit"
-              >
-                <span className="bg-[#00d084] text-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide">
-                  Income Tax e Filing
-                </span>
-                <span className="text-slate-700 font-bold text-xs sm:text-sm ml-3">
-                  <span className="text-[#00d084]">₹1766.69 Cr</span> Refund processed last year
-                </span>
-              </motion.div>
-              
-              {/* Heading */}
-              <div className="space-y-4 w-full">
-                <motion.h1 
-                  initial={isDesktop ? { opacity: 0, y: 20 } : false}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                  className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold text-slate-900 leading-[1.12] tracking-tight"
-                >
-                  Online ITR Filing India &amp; GST Registration Jaipur
-                </motion.h1>
-                <motion.p 
-                  initial={isDesktop ? { opacity: 0, y: 20 } : false}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5, duration: 0.5 }}
-                  className="text-xl sm:text-2xl text-slate-600 font-medium tracking-wide"
-                >
-                  Seamless online filing by Tax Experts
-                </motion.p>
-              </div>
-
-              {/* Call to action */}
-              <motion.button 
-                initial={isDesktop ? { opacity: 0, y: 20 } : false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.5 }}
-                whileHover={isDesktop ? { scale: 1.05 } : {}}
-                whileTap={isDesktop ? { scale: 0.95 } : {}}
-                onClick={() => handleWhatsAppRedirect('Expert Consultation (Hero)')} className="bg-[#FFB400] hover:bg-[#e6a200] text-[#1D3557] font-bold py-3.5 px-10 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 text-lg w-full sm:w-auto"
-              >
-                File Now
-              </motion.button>
-            </motion.div>
-
-            {/* Right Content - Visual/Image */}
-            <div className="relative w-full h-[250px] sm:h-[350px] md:h-[450px] lg:h-[550px] flex justify-center md:justify-end items-end mt-4 md:mt-0 lg:pt-6">
-              {/* Image of smiling woman */}
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="absolute inset-0 flex justify-center md:justify-end items-end overflow-visible origin-bottom"
-              >
-                 <img 
-                    src={heroImage} 
-                    alt="Professional Indian Woman Filing Taxes"
-                    fetchPriority="high"
-                    decoding="async"
-                    width="450"
-                    height="550"
-                    className="object-contain h-full w-auto max-w-full scale-110 sm:scale-[1.2] md:scale-125 lg:scale-[1.3] origin-bottom"
-                 />
-              </motion.div>
-            </div>
+              See complete pricing schedule &amp; custom plans <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-blue-600 mb-2">Why Choose Us</h2>
-            <p className="text-4xl font-bold text-slate-900">Professional Tax & Legal Services</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-12">
-            {/* Trusted */}
-            <div className="flex flex-col items-center text-center">
-              <img 
-                src="/src/assets/images/why_choose_us_trust_v2_1794136789915.jpg" 
-                alt="Trusted by 1M+ Users"
-                className="w-32 h-32 rounded-full object-contain bg-white mb-8 shadow-lg"
-              />
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Trusted by 1M+</h3>
-              <p className="text-slate-600 leading-relaxed">
-                Over 1 million customers in India trust KarSeva for seamless and accurate tax filing.
-              </p>
-            </div>
-
-            {/* Experience */}
-            <div className="flex flex-col items-center text-center">
-              <img 
-                src="/src/assets/images/why_choose_us_expertise_v2_1794136790390.jpg" 
-                alt="CA Expertise"
-                className="w-32 h-32 rounded-full object-contain bg-white mb-8 shadow-lg"
-              />
-              <h3 className="text-xl font-bold text-slate-900 mb-3">CA Expertise</h3>
-              <p className="text-slate-600 leading-relaxed">
-                Our certified Chartered Accountants ensure your tax returns and compliance are 100% accurate.
-              </p>
-            </div>
-
-            {/* Recognition */}
-            <div className="flex flex-col items-center text-center">
-              <img 
-                src="/src/assets/images/why_choose_us_recognition_v2_1794136789699.jpg" 
-                alt="Government Recognition"
-                className="w-32 h-32 rounded-full object-contain bg-white mb-8 shadow-lg"
-              />
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Recognized</h3>
-              <p className="text-slate-600 leading-relaxed">
-                Authorized platform for secure tax compliance, recognized for excellence, trust, and integrity.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Overview */}
-      <section className="py-16 bg-slate-50 border-t border-slate-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-indigo-600 mb-2">Our Services</h2>
-            <p className="text-3xl sm:text-4xl font-bold text-slate-900">Comprehensive Compliance Solutions</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-2xl border border-slate-200">
-              <h3 className="text-xl font-bold text-slate-900 mb-4">Financial Management</h3>
-              <p className="text-slate-600">Get a clear, real-time view of your income and expenses to better manage your finances.</p>
-            </div>
-            <div className="bg-white p-8 rounded-2xl border border-slate-200">
-              <h3 className="text-xl font-bold text-slate-900 mb-4">Easy Tax Filing</h3>
-              <p className="text-slate-600">Our platform simplifies tax returns, saving you time and ensuring accuracy.</p>
-            </div>
-            <div className="bg-white p-8 rounded-2xl border border-slate-200">
-              <h3 className="text-xl font-bold text-slate-900 mb-4">Accurate Calculations</h3>
-              <p className="text-slate-600">Automatic tax calculations ensure you know exactly what to set aside for liabilities.</p>
-            </div>
-            <div className="bg-white p-8 rounded-2xl border border-slate-200">
-              <h3 className="text-xl font-bold text-slate-900 mb-4">Maximize Deductions</h3>
-              <p className="text-slate-600">We provide actionable tax-saving tips to reduce your liability significantly.</p>
-            </div>
-            <div className="bg-white p-8 rounded-2xl border border-slate-200">
-              <h3 className="text-xl font-bold text-slate-900 mb-4">Expert Support</h3>
-              <p className="text-slate-600">Access our India-based team of tax professionals whenever you need assistance.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Section (ITR Filing) */}
-      <section id="itr-filing" className="py-6 md:py-8 bg-slate-50">
+      {/* 4. HOW IT WORKS — Clean 4-Step Workflow */}
+      <section className="py-14 bg-slate-50/60 border-b border-slate-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-4 md:mb-6">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Simple Pricing. No Hidden Fees.</h2>
-            <p className="text-slate-600 text-lg">Select the plan that matches your income sources.</p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-sm font-bold text-[#E86D24] mb-1.5">How Filing Works</p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2537] tracking-tight">
+                From documents to acknowledgement in four steps
+              </h2>
+            </div>
+            <p className="text-sm text-slate-600 max-w-md">
+              Complete everything over WhatsApp or walk in to our Vidyadhar Nagar desk for face-to-face review.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            
-            {/* Plan 1: Salaried */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col hover:shadow-lg transition-shadow relative">
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-4">
-                  <FileText className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">Salaried Individual</h3>
-                <p className="text-slate-500 text-sm mt-2 h-10">Best for simple salary and interest income.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { step: '01', title: 'Call or Share Brief', desc: 'Message us on WhatsApp or call +919783699635 with your requirement.' },
+              { step: '02', title: 'Send Documents', desc: 'Share PAN, Aadhaar, Form 16, or rent agreement safely via WhatsApp or in person.' },
+              { step: '03', title: 'CA Review & Draft', desc: 'Our Chartered Accountant checks deductions, HSN codes, and sends a draft for approval.' },
+              { step: '04', title: 'Filing & Receipt', desc: 'We submit on the portal and share your ARN, TM-A receipt, or ITR-V acknowledgement.' }
+            ].map((item) => (
+              <div key={item.step} className="pt-5 border-t border-slate-300">
+                <span className="text-xs font-extrabold text-[#E86D24] tabular-nums">{item.step}</span>
+                <h3 className="text-lg font-extrabold text-[#0F2537] mt-1.5 mb-2">{item.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
               </div>
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-slate-900">₹499</span>
-                <span className="text-slate-500 text-sm line-through ml-2">₹999</span>
-              </div>
-              <ul className="space-y-3 mb-8 flex-grow">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Income from single/multiple salaries</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Income from Bank Interest / FD</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Claim HRA, 80C & other deductions</span>
-                </li>
-              </ul>
-              <button onClick={() => handleWhatsAppRedirect('Salaried ITR')} className="w-full bg-blue-50 text-blue-700 font-bold py-3 rounded-lg hover:bg-blue-600 hover:text-white transition">
-                Buy Now
-              </button>
-            </div>
-
-            {/* Plan 2: Capital Gains (Most Popular) */}
-            <div className="bg-white rounded-2xl shadow-md border-2 border-blue-600 p-8 flex flex-col relative transform md:-translate-y-4">
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-                Most Popular
-              </div>
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-4">
-                  <TrendingUp className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">Capital Gains / Crypto</h3>
-                <p className="text-slate-500 text-sm mt-2 h-10">For traders, investors & Mutual Fund holders.</p>
-              </div>
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-slate-900">₹1,499</span>
-                <span className="text-slate-500 text-sm line-through ml-2">₹2,499</span>
-              </div>
-              <ul className="space-y-3 mb-8 flex-grow">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Includes Salaried Plan features</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Capital gains from Shares & Mutual Funds</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Cryptocurrency & VDA Tax computation</span>
-                </li>
-              </ul>
-              <button onClick={() => handleWhatsAppRedirect('Capital Gains / Crypto')} className="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-md">
-                Buy Now
-              </button>
-            </div>
-
-            {/* Plan 3: Business & Professional */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col hover:shadow-lg transition-shadow relative">
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-4">
-                  <Briefcase className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">Business & Profession</h3>
-                <p className="text-slate-500 text-sm mt-2 h-10">For Freelancers, Consultants & small businesses.</p>
-              </div>
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-slate-900">₹2,499</span>
-                <span className="text-slate-500 text-sm line-through ml-2">₹3,999</span>
-              </div>
-              <ul className="space-y-3 mb-8 flex-grow">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Intraday & F&O Trading</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Freelance, Gig workers & Consultants (Section 44ADA)</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Small businesses (Section 44AD)</span>
-                </li>
-              </ul>
-              <button onClick={() => handleWhatsAppRedirect('Business & Profession')} className="w-full bg-blue-50 text-blue-700 font-bold py-3 rounded-lg hover:bg-blue-600 hover:text-white transition">
-                Buy Now
-              </button>
-            </div>
-
+            ))}
           </div>
         </div>
       </section>
 
-      {/* How it Works Section for Trust */}
-      <section className="py-6 md:py-8 bg-white">
+      {/* 5. INTERACTIVE GST LEAD HUB (User's Favorite "Let's get you started" Theme) */}
+      <section className="py-12 md:py-16 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-3 md:mb-4">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">How our CA-Assisted Filing Works</h2>
-            <div className="flex justify-center items-center gap-2 text-blue-700 bg-blue-50 px-5 py-2.5 rounded-full inline-flex mx-auto border border-blue-200 shadow-sm">
-              <ShieldCheck className="w-5 h-5 flex-shrink-0" />
-              <span className="font-semibold text-sm md:text-base">100% Secure & Trusted. Govt. Authorized CA Experts. Your Data is Guaranteed Safe.</span>
-            </div>
-          </div>
-          
-          <div className="grid md:grid-cols-4 gap-8 text-center relative max-w-6xl mx-auto">
-            {/* Connecting line for visual flow on desktop */}
-            <div className="hidden md:block absolute top-6 left-[12.5%] right-[12.5%] h-0.5 bg-blue-100 z-0"></div>
-            
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 ring-8 ring-white shadow-sm">1</div>
-              <h3 className="font-bold text-slate-900 mb-2 text-lg">Buy a Plan</h3>
-              <p className="text-sm text-slate-600">Select and purchase the plan that best fits your income profile.</p>
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 ring-8 ring-white shadow-sm">2</div>
-              <h3 className="font-bold text-slate-900 mb-2 text-lg">CA Contacts You</h3>
-              <p className="text-sm text-slate-600">Our expert CA will personally call you to coordinate and securely collect details.</p>
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 ring-8 ring-white shadow-sm">3</div>
-              <h3 className="font-bold text-slate-900 mb-2 text-lg">Step-by-Step Info</h3>
-              <p className="text-sm text-slate-600">We keep you informed step-by-step as we prepare your tax return.</p>
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 ring-8 ring-white shadow-sm">4</div>
-              <h3 className="font-bold text-slate-900 mb-2 text-lg">ITR Filed</h3>
-              <p className="text-sm text-slate-600">After approval, we file it accurately to ensure maximum tax savings.</p>
-            </div>
-          </div>
-          <div className="mt-12 text-center flex flex-col items-center">
-             <p className="text-slate-500 mb-6">Need a custom plan for business or capital gains?</p>
-             <Link to="/pricing" className="inline-flex items-center gap-2 bg-[#1D3557] hover:bg-[#162a45] text-white font-bold py-3 px-8 rounded-full transition shadow-lg hover:-translate-y-1 transform">
-               View All Pricing & Plans
-               <svg fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-             </Link>
-          </div>
+          <GSTLeadHub />
         </div>
       </section>
 
-      {/* GST Services Section */}
-      <section id="gst-services" className="py-6 md:py-8 bg-slate-50 border-t border-slate-200">
+      {/* 6. FREE FINANCIAL & TAX CALCULATION TOOLS (Warm Peach/Orange Theme) */}
+      <section id="tax-tools" className="py-12 md:py-16 bg-slate-50/70 border-b border-orange-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-4 md:mb-6">
-            <div className="inline-block bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold mb-3">For Businesses</div>
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Complete GST Solutions</h2>
-            <p className="text-slate-600 text-lg">Hassle-free GST Registration and Return Filing by Experts.</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            
-            {/* Plan 1: GST Registration */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col hover:shadow-lg transition-shadow">
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 mb-4">
-                  <Building2 className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">GST Registration</h3>
-                <p className="text-slate-500 text-sm mt-2 h-10">Fast & hassle-free GSTIN generation for your new business.</p>
-              </div>
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-slate-900">₹1,499</span>
-                <span className="text-slate-500 text-sm ml-2">/ one-time</span>
-              </div>
-              <ul className="space-y-3 mb-8 flex-grow">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Filing of Application for Registration</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">ARN & GSTIN Generation</span>
-                </li>
-                 <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Dedicated Expert Support</span>
-                </li>
-              </ul>
-              <button onClick={() => handleWhatsAppRedirect('GST Registration')} className="w-full bg-indigo-50 text-indigo-700 font-bold py-3 rounded-lg hover:bg-indigo-600 hover:text-white transition">
-                Get Registered
-              </button>
-            </div>
-
-            {/* Plan 2: GST Return (Popular) */}
-            <div className="bg-white rounded-2xl shadow-md border-2 border-indigo-600 p-8 flex flex-col relative transform md:-translate-y-4">
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-indigo-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-                Recommended
-              </div>
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 mb-4">
-                  <FileSpreadsheet className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">GST Return Filing</h3>
-                <p className="text-slate-500 text-sm mt-2 h-10">Monthly / Quarterly filing of GSTR-1 & GSTR-3B.</p>
-              </div>
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-slate-900">₹7,999</span>
-                <span className="text-slate-500 text-sm ml-2">/ year</span>
-              </div>
-               <ul className="space-y-3 mb-8 flex-grow">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Filing of GSTR-1 and GSTR-3B</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Input Tax Credit (ITC) Reconciliation</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">GSTR-2A/2B match & advice</span>
-                </li>
-              </ul>
-              <button onClick={() => handleWhatsAppRedirect('GST Return Filing')} className="w-full bg-indigo-600 text-white font-bold py-3 rounded-lg hover:bg-indigo-700 transition shadow-md">
-                Buy Now
-              </button>
-            </div>
-
-            {/* Plan 3: Nil GST */}
-             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col hover:shadow-lg transition-shadow">
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 mb-4">
-                  <Receipt className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">Nil GST Return</h3>
-                <p className="text-slate-500 text-sm mt-2 h-10">For businesses with NO sales/purchases in a period.</p>
-              </div>
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-slate-900">₹1,999</span>
-                <span className="text-slate-500 text-sm ml-2">/ year</span>
-              </div>
-              <ul className="space-y-3 mb-8 flex-grow">
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Timely Nil Return Filing</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Keep GSTIN active & penalty-free</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-600 text-sm">Compliance alert reminders</span>
-                </li>
-              </ul>
-              <button onClick={() => handleWhatsAppRedirect('Nil GST Return')} className="w-full bg-indigo-50 text-indigo-700 font-bold py-3 rounded-lg hover:bg-indigo-600 hover:text-white transition">
-                Buy Now
-              </button>
-            </div>
-
-          </div>
-
-          {/* Interactive GST Lead & Consultation Generator */}
-          <div className="mt-8">
-            <GSTLeadHub />
-          </div>
-        </div>
-      </section>
-
-      {/* How it Works Section for GST */}
-      <section className="py-6 md:py-8 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-3 md:mb-4">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">How our GST Services Work</h2>
-            <div className="flex justify-center items-center gap-2 text-indigo-700 bg-indigo-50 px-5 py-2.5 rounded-full inline-flex mx-auto border border-indigo-200 shadow-sm">
-              <ShieldCheck className="w-5 h-5 flex-shrink-0" />
-              <span className="font-semibold text-sm md:text-base">100% Accurate & Penalty-Free. Monitored by Top GST Experts.</span>
-            </div>
-          </div>
-          
-          <div className="grid md:grid-cols-4 gap-8 text-center relative max-w-6xl mx-auto">
-            {/* Connecting line for visual flow on desktop */}
-            <div className="hidden md:block absolute top-6 left-[12.5%] right-[12.5%] h-0.5 bg-indigo-100 z-0"></div>
-            
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 ring-8 ring-white shadow-sm">1</div>
-              <h3 className="font-bold text-slate-900 mb-2 text-lg">Share Documents</h3>
-              <p className="text-sm text-slate-600">Securely upload your sales, purchase invoices, and bank statements.</p>
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 ring-8 ring-white shadow-sm">2</div>
-              <h3 className="font-bold text-slate-900 mb-2 text-lg">ITC Verification</h3>
-              <p className="text-sm text-slate-600">Our experts verify GSTR-2A/2B to ensure maximum & accurate Input Tax Credit claim.</p>
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 ring-8 ring-white shadow-sm">3</div>
-              <h3 className="font-bold text-slate-900 mb-2 text-lg">Review Draft</h3>
-              <p className="text-sm text-slate-600">We share the prepared GST summary and tax liability calculation for your approval.</p>
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 ring-8 ring-white shadow-sm">4</div>
-              <h3 className="font-bold text-slate-900 mb-2 text-lg">File & Confirm</h3>
-              <p className="text-sm text-slate-600">Post approval, we file it on the GST portal and share the acknowledgment receipt (ARN).</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Company Registration Section */}
-      <section id="company-registration" className="py-6 md:py-8 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-4 md:mb-6">
-            <div className="inline-block bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm font-semibold mb-3">Startup Services</div>
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Start & Protect Your Business</h2>
-            <p className="text-slate-600 text-lg">Register your company and secure your brand with our premium legal team.</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            
-            {/* Plan 1: Pvt Ltd */}
-            <div className="bg-white rounded-2xl shadow-md border-2 border-teal-600 p-8 flex flex-col relative transform md:-translate-y-4">
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-teal-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-                Most Popular
-              </div>
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center text-teal-600 mb-4">
-                  <Building2 className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">Private Limited Company</h3>
-                <p className="text-slate-500 text-sm mt-2 h-10">Best for growing startups raising funds.</p>
-              </div>
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-slate-900">₹7,999</span>
-                <span className="text-slate-500 text-sm ml-2">+ Govt Fees</span>
-              </div>
-              <ul className="space-y-3 mb-8 flex-grow">
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" /><span className="text-slate-600 text-sm">DIN & DSC for 2 Directors</span></li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" /><span className="text-slate-600 text-sm">Drafting of MOA & AOA</span></li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" /><span className="text-slate-600 text-sm">PAN, TAN & Bank Account Setup</span></li>
-              </ul>
-              <button onClick={() => handleWhatsAppRedirect('Pvt Ltd Company Registration')} className="w-full bg-teal-600 text-white font-bold py-3 rounded-lg hover:bg-teal-700 transition shadow-md">Get Started</button>
-            </div>
-
-            {/* Plan 2: LLP */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col hover:shadow-lg transition-shadow">
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center text-teal-600 mb-4">
-                  <Users className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">LLP Registration</h3>
-                <p className="text-slate-500 text-sm mt-2 h-10">Limited Liability Partnership for agencies.</p>
-              </div>
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-slate-900">₹4,999</span>
-                <span className="text-slate-500 text-sm ml-2">+ Govt Fees</span>
-              </div>
-              <ul className="space-y-3 mb-8 flex-grow">
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" /><span className="text-slate-600 text-sm">DIN & DSC for 2 Partners</span></li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" /><span className="text-slate-600 text-sm">LLP Agreement Drafting</span></li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" /><span className="text-slate-600 text-sm">Certificate of Incorporation</span></li>
-              </ul>
-              <button onClick={() => handleWhatsAppRedirect('LLP Registration')} className="w-full bg-teal-50 text-teal-700 font-bold py-3 rounded-lg hover:bg-teal-600 hover:text-white transition">Get Started</button>
-            </div>
-
-            {/* Plan 3: Trademark */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col hover:shadow-lg transition-shadow">
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center text-teal-600 mb-4">
-                  <BadgeCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">Trademark Registration</h3>
-                <p className="text-slate-500 text-sm mt-2 h-10">Protect your brand name and logo natively.</p>
-              </div>
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-slate-900">₹1,999</span>
-                <span className="text-slate-500 text-sm ml-2">+ Govt Fees</span>
-              </div>
-              <ul className="space-y-3 mb-8 flex-grow">
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" /><span className="text-slate-600 text-sm">Comprehensive Name Search</span></li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" /><span className="text-slate-600 text-sm">Application Filing (TM-A)</span></li>
-                <li className="flex items-start"><CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" /><span className="text-slate-600 text-sm">Use ™ Symbol Instantly</span></li>
-              </ul>
-              <button onClick={() => handleWhatsAppRedirect('Trademark Registration')} className="w-full bg-teal-50 text-teal-700 font-bold py-3 rounded-lg hover:bg-teal-600 hover:text-white transition">Get Started</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Free Tax & Financial Tools Section */}
-      <section id="tax-tools" className="py-12 md:py-16 bg-slate-50/70 border-t border-orange-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header Card in "Let's get you started" Theme */}
           <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-[#FFF8F3] border border-orange-200/60 shadow-lg shadow-orange-950/5 px-6 py-10 sm:px-12 sm:py-12 text-center mb-8">
             <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-30">
               <svg
@@ -648,7 +759,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Tool Navigation Tabs */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8">
             <button
               type="button"
@@ -821,7 +931,6 @@ export default function Home() {
             </button>
           </div>
 
-          {/* Active Calculator Render Area */}
           <div className="mt-4">
             {activeCalculator === 'income-tax' && <IncomeTaxCalculator />}
             {activeCalculator === 'hra' && <HRACalculator />}
@@ -832,321 +941,280 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SEO FAQ Section */}
-      <section itemScope itemType="https://schema.org/FAQPage" className="py-6 md:py-8 bg-white border-t-4 border-amber-500">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-4 md:mb-6">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
-            <p className="text-slate-600 text-lg">Common questions about online ITR filing, GST registration, and company compliance in India.</p>
-          </div>
-          
-          <div className="space-y-6">
-            {/* FAQ 1 */}
-            <div itemScope itemProp="mainEntity" itemType="https://schema.org/Question" className="bg-slate-50 rounded-xl p-6 border border-slate-100">
-              <h3 itemProp="name" className="text-lg font-bold text-slate-900 mb-2">How to file ITR online in India?</h3>
-              <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                <p itemProp="text" className="text-slate-600">You can easily file your Income Tax Return (ITR) online in India through the KarSeva platform. Just select your applicable plan, upload your Form 16, and our expert CAs will prepare and e-file your ITR directly with the Income Tax Department to ensure maximum tax refund.</p>
-              </div>
-            </div>
-
-            {/* FAQ 2 */}
-            <div itemScope itemProp="mainEntity" itemType="https://schema.org/Question" className="bg-slate-50 rounded-xl p-6 border border-slate-100">
-              <h3 itemProp="name" className="text-lg font-bold text-slate-900 mb-2">Is CA assistance required for ITR filing?</h3>
-              <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                <p itemProp="text" className="text-slate-600">While you can file ITR yourself on the government portal, CA-assisted filing ensures 100% accuracy. A Chartered Accountant helps claim maximum tax deductions under sections like 80C, 80D, and HRA, and significantly reduces the risk of receiving a defective return notice from the IT department.</p>
-              </div>
-            </div>
-
-            {/* FAQ 3 */}
-            <div itemScope itemProp="mainEntity" itemType="https://schema.org/Question" className="bg-slate-50 rounded-xl p-6 border border-slate-100">
-              <h3 itemProp="name" className="text-lg font-bold text-slate-900 mb-2">When is GST Registration mandatory?</h3>
-              <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                <p itemProp="text" className="text-slate-600">GST Registration is legally mandatory for businesses involved in the intra-state supply of goods if their turnover exceeds ₹40 Lakhs (₹20 Lakhs for special category states). For service providers, the threshold is ₹20 Lakhs. It is also mandatory regardless of turnover for inter-state suppliers and e-commerce aggregators.</p>
-              </div>
-            </div>
-
-            {/* FAQ 4 */}
-            <div itemScope itemProp="mainEntity" itemType="https://schema.org/Question" className="bg-slate-50 rounded-xl p-6 border border-slate-100">
-              <h3 itemProp="name" className="text-lg font-bold text-slate-900 mb-2">What is required for Private Limited Company Registration in India?</h3>
-              <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                <p itemProp="text" className="text-slate-600">To register a Private Limited Company, you need a minimum of 2 directors and 2 shareholders. Documents required include PAN cards, Aadhaar cards, bank statements of directors, and a utility bill for the registered office address. KarSeva handles the DIN, DSC, name approval, MOA, and AOA drafting process online.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Customer Reviews & Trust Section */}
-      <section className="py-6 md:py-8 bg-slate-50 border-t-4 border-amber-500 relative">
+      {/* 7. POPULAR JAIPUR GUIDES — Captures High-Intent Search Console Traffic */}
+      <section className="py-16 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-4 md:mb-6">
-            <div className="inline-flex items-center justify-center gap-1 mb-4">
-              <Star className="w-6 h-6 text-amber-700 fill-amber-400" />
-              <Star className="w-6 h-6 text-amber-700 fill-amber-400" />
-              <Star className="w-6 h-6 text-amber-700 fill-amber-400" />
-              <Star className="w-6 h-6 text-amber-700 fill-amber-400" />
-              <Star className="w-6 h-6 text-amber-700 fill-amber-400" />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-sm font-bold text-[#E86D24] mb-1.5">Jaipur Guides &amp; Resources</p>
+              <h2 className="text-3xl font-extrabold text-[#0F2537] tracking-tight">
+                Answers for Jaipur business owners &amp; taxpayers
+              </h2>
             </div>
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Trusted by Millions of Indians</h2>
-            <p className="text-slate-600 text-lg">For over a decade, we've been helping individuals and businesses stay compliant.</p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Review 1 */}
-            <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">
-              <div className="flex text-amber-700 mb-4">
-                <Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" />
-              </div>
-              <p className="text-slate-700 italic mb-6">"I've been using KarSeva since 2016. Their CA team is phenomenal. They spotted deductions I didn't even know existed. Highly professional and deeply knowledgeable."</p>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-700 font-bold text-lg">RS</div>
-                <div>
-                  <h4 className="font-bold text-slate-900">Rahul Sharma</h4>
-                  <p className="text-xs text-slate-500">IT Professional, Bangalore</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Review 2 */}
-            <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">
-              <div className="flex text-amber-700 mb-4">
-                <Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" />
-              </div>
-              <p className="text-slate-700 italic mb-6">"As a stock trader, calculating Capital Gains is a nightmare. The CA handled my entire portfolio perfectly directly from my broker statements. Total peace of mind."</p>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-700 font-bold text-lg">AP</div>
-                <div>
-                  <h4 className="font-bold text-slate-900">Ankit Patel</h4>
-                  <p className="text-xs text-slate-500">Stock Trader, Mumbai</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Review 3 */}
-            <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">
-              <div className="flex text-amber-700 mb-4">
-                <Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" /><Star className="w-4 h-4 fill-amber-400" />
-              </div>
-              <p className="text-slate-700 italic mb-6">"Handed over our firm's GST filing to them 3 years ago and never looked back. 100% compliance, zero penalties, and the support team is always reachable via phone."</p>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-700 font-bold text-lg">MD</div>
-                <div>
-                  <h4 className="font-bold text-slate-900">Meera Das</h4>
-                  <p className="text-xs text-slate-500">Agency Owner, Delhi</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5-Second Promo & Google Analytics Section */}
-      <section className="bg-slate-100 py-16 border-t border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          
-          {/* Header */}
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="text-[#E8891A] font-bold text-xs uppercase tracking-widest bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200">
-              EXPLORE KARSEVA
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
-              A 5-Second Introduction to KarSeva
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              Watch our rapid 5-second cinematic motion card loop below to understand why over 1 million Indians trust KarSeva.in with their taxes.
-            </p>
+            <Link
+              to="/notifications"
+              className="text-sm font-bold text-[#0F2537] hover:text-[#E86D24] inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              Latest Income Tax Notifications <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          {/* Interactive 5-Sec Video Promo Card */}
-          <div className="max-w-4xl mx-auto">
-            <KarSevaPromoVideo />
-          </div>
-
-        </div>
-      </section>
-
-      {/* Office Address & Interactive Google Map Section */}
-      <section id="contact-us" className="bg-white py-16 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            
-            {/* Left side: Styled Address and Contact details */}
-            <div className="lg:col-span-5 space-y-8">
-              <div>
-                <span className="text-[#1D3557] font-bold text-xs uppercase tracking-widest bg-slate-100 px-3 py-1.5 rounded-full">
-                  OUR OFFICE LOCATION
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+            {JAIPUR_GUIDES.map((guide) => (
+              <Link
+                key={guide.to}
+                to={guide.to}
+                className="group block pt-5 border-t border-slate-200 hover:border-[#E86D24] transition-colors"
+              >
+                <p className="text-xs font-semibold text-slate-500 mb-2">{guide.kicker}</p>
+                <h3 className="text-lg font-extrabold text-[#0F2537] group-hover:text-[#E86D24] transition-colors leading-snug mb-2">
+                  {guide.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-3">{guide.summary}</p>
+                <span className="text-xs font-bold text-[#E86D24] inline-flex items-center gap-1">
+                  Read guide <ArrowRight className="w-3.5 h-3.5" />
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
-                  Visit Our Headquarters
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. FAQ SECTION — Directly Mirrors Top Search Queries */}
+      <section className="py-16 bg-slate-50/70 border-b border-slate-200/70">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <p className="text-sm font-bold text-[#E86D24] mb-1.5">Frequently Asked Questions</p>
+            <h2 className="text-3xl font-extrabold text-[#0F2537] tracking-tight">
+              Clear answers before you file
+            </h2>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-200">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={faq.question}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="w-full flex items-center justify-between gap-4 text-left px-6 py-5 cursor-pointer hover:bg-slate-50/80 transition-colors"
+                    aria-expanded={isOpen}
+                  >
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F2537]">{faq.question}</h3>
+                    {isOpen ? (
+                      <ChevronUp className="w-5 h-5 text-[#E86D24] shrink-0" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. JAIPUR OFFICE, MAP & WORKING CALLBACK FORM */}
+      <section id="contact-us" className="py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left: Exact NAP & Service Coverage */}
+            <div className="lg:col-span-5 space-y-6">
+              <div>
+                <p className="text-sm font-bold text-[#E86D24] mb-1.5">Visit or Call Our Jaipur Office</p>
+                <h2 className="text-3xl font-extrabold text-[#0F2537] tracking-tight">
+                  Talk directly with KarSeva
                 </h2>
-                <p className="text-slate-600 text-sm mt-2 leading-relaxed">
-                  Have document-related queries or need face-to-face CA consultation? Drop by our office in Jaipur. Our support experts and tax planners are ready to assist you.
+                <p className="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+                  Walk in to our Vidyadhar Nagar office for document verification or send a callback request and our team will reach out during office hours.
                 </p>
               </div>
 
-              {/* Specific Contact Points */}
-              <div className="space-y-4">
-                {/* Physical Address */}
-                <div className="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-[#E8891A] shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
+              <div className="space-y-4 pt-2 border-t border-slate-200 text-sm text-slate-700">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-[#E86D24] shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-bold text-slate-900 text-sm">KarSeva</h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      F51 Alankar Plaza, Central Spine, Vidyadhar Nagar,<br />
-                      Jaipur, Rajasthan 302039, IN
+                    <p className="font-bold text-[#0F2537]">KarSeva</p>
+                    <p className="mt-0.5 leading-relaxed">
+                      F51 Alankar Plaza, Central Spine, Vidyadhar Nagar, Jaipur, Rajasthan 302039, IN
                     </p>
                   </div>
                 </div>
 
-                {/* Direct Phone Number */}
-                <div className="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Call Support Desk</h4>
-                    <p className="text-xs mt-1 font-semibold text-slate-700">
-                      <a href="tel:+919783699635" className="hover:text-[#1D3557] underline">+919783699635</a>
-                    </p>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 text-[#E86D24] shrink-0" />
+                  <a href="tel:+919783699635" className="font-bold text-[#0F2537] hover:text-[#E86D24] underline">
+                    +919783699635
+                  </a>
                 </div>
 
-                {/* Email Support */}
-                <div className="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Email Inquiries</h4>
-                    <p className="text-xs mt-1 font-semibold text-slate-700">
-                      <a href="mailto:Karsevaa2026@gmail.com" className="hover:text-[#1D3557]">Karsevaa2026@gmail.com</a>
-                    </p>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="w-5 h-5 text-[#E86D24] shrink-0" />
+                  <a href="mailto:Karsevaa2026@gmail.com" className="font-medium text-slate-700 hover:text-[#E86D24]">
+                    Karsevaa2026@gmail.com
+                  </a>
                 </div>
 
-                {/* Timings */}
-                <div className="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
-                    <Clock className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Office Timings</h4>
-                    <p className="text-xs text-slate-600 mt-1">
-                      Mo-Sa 10:00-19:00
-                    </p>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <Clock className="w-5 h-5 text-[#E86D24] shrink-0" />
+                  <span className="tabular-nums">Mo-Sa 10:00-19:00</span>
                 </div>
               </div>
 
-              {/* CTA link to open in external maps */}
-              <a 
-                href="https://maps.google.com/?q=F51+alankar+plaza+vidhaydhar+nagar+Jaipur+Rajasthan+302039" 
-                target="_blank" 
+              <div className="pt-4 border-t border-slate-200">
+                <p className="text-xs font-bold text-slate-500 mb-2.5">Jaipur areas served in-person &amp; doorstep pickup</p>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {JAIPUR_AREAS.join(' · ')}
+                </p>
+              </div>
+
+              <a
+                href="https://maps.google.com/?q=F51+Alankar+Plaza+Central+Spine+Vidyadhar+Nagar+Jaipur+Rajasthan+302039"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#1D3557] hover:bg-[#162a45] text-white px-6 py-3 rounded-full font-bold text-sm shadow-md transition transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 bg-[#0F2537] hover:bg-[#1D3557] text-white px-6 py-3 rounded-xl font-bold text-sm transition-colors"
               >
-                Get Directions on Google Maps <ExternalLink className="w-4 h-4" />
+                Open in Google Maps <ExternalLink className="w-4 h-4" />
               </a>
             </div>
 
-            {/* Right side: Interactive Google Map Iframe with premium frame */}
-            <div className="lg:col-span-7">
-              <div className="relative bg-slate-100 rounded-2xl p-2.5 shadow-xl border border-slate-200">
-                <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow border border-slate-200/50 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  Jaipur Headquarters
+            {/* Right: Working Callback Form + Clean Map */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="bg-[#FFF8F3] rounded-2xl border border-orange-200/70 p-6 sm:p-8">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-10 h-10 rounded-xl bg-[#E86D24] text-white flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-extrabold text-[#0F2537]">Request a CA Callback</h3>
+                    <p className="text-xs sm:text-sm text-slate-600">
+                      Sends your inquiry directly to our Jaipur WhatsApp desk for a fast response.
+                    </p>
+                  </div>
                 </div>
-                
-                {/* Embedded Map pointing to user's address */}
+
+                {cbSubmitted ? (
+                  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 space-y-3">
+                    <div className="flex items-center gap-2 text-emerald-800 font-bold">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <span>Inquiry prepared for WhatsApp</span>
+                    </div>
+                    <p className="text-sm text-emerald-900/80">
+                      Thank you, {cbName}. If WhatsApp did not open automatically, call us directly on{' '}
+                      <a href="tel:+919783699635" className="font-bold underline">+919783699635</a>.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCbSubmitted(false);
+                        setCbName('');
+                        setCbPhone('');
+                      }}
+                      className="text-sm font-bold text-[#E86D24] hover:underline cursor-pointer"
+                    >
+                      Send another inquiry
+                    </button>
+                  </div>
+                ) : (
+                  <form className="space-y-4" onSubmit={handleCallbackSubmit} noValidate>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="cb-name" className="block text-xs font-bold text-slate-700 mb-1">
+                          Full Name
+                        </label>
+                        <input
+                          id="cb-name"
+                          type="text"
+                          value={cbName}
+                          onChange={(e) => setCbName(e.target.value)}
+                          placeholder="e.g. Rajesh Agarwal"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#E86D24] focus:ring-1 focus:ring-[#E86D24]"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="cb-phone" className="block text-xs font-bold text-slate-700 mb-1">
+                          Mobile / WhatsApp Number
+                        </label>
+                        <input
+                          id="cb-phone"
+                          type="tel"
+                          value={cbPhone}
+                          onChange={(e) => setCbPhone(e.target.value)}
+                          placeholder="10-digit mobile number"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#E86D24] focus:ring-1 focus:ring-[#E86D24]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="cb-service" className="block text-xs font-bold text-slate-700 mb-1">
+                          Service Needed
+                        </label>
+                        <select
+                          id="cb-service"
+                          value={cbService}
+                          onChange={(e) => setCbService(e.target.value)}
+                          className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#E86D24] focus:ring-1 focus:ring-[#E86D24]"
+                        >
+                          <option>GST Registration (₹1,499)</option>
+                          <option>Trademark Registration (₹1,999 + Govt fees)</option>
+                          <option>Salaried ITR Filing (₹499)</option>
+                          <option>Business / Rental / Coaching ITR (₹2,499)</option>
+                          <option>Monthly GST Return Filing (₹7,999/yr)</option>
+                          <option>GST or Income Tax Notice Reply</option>
+                          <option>Private Limited / LLP Registration</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="cb-area" className="block text-xs font-bold text-slate-700 mb-1">
+                          City / Jaipur Locality
+                        </label>
+                        <input
+                          id="cb-area"
+                          type="text"
+                          value={cbArea}
+                          onChange={(e) => setCbArea(e.target.value)}
+                          placeholder="e.g. Vidyadhar Nagar, Jaipur"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#E86D24] focus:ring-1 focus:ring-[#E86D24]"
+                        />
+                      </div>
+                    </div>
+
+                    {cbError && (
+                      <p className="text-xs font-semibold text-red-700" role="alert">
+                        {cbError}
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      className="w-full sm:w-auto bg-[#E86D24] hover:bg-[#D45E18] text-white font-bold px-7 py-3 rounded-xl text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Send Callback Request on WhatsApp</span>
+                    </button>
+                  </form>
+                )}
+              </div>
+
+              <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
                 <iframe
-                  title="KarSeva Jaipur Office Map Location"
-                  src="https://maps.google.com/maps?q=F51%20alankar%20plaza%20vidhaydhar%20nagar%20Jaipur%20Rajasthan%20302039&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                  className="w-full h-[420px] rounded-xl border-0 relative z-0"
+                  title="KarSeva Office Location — F51 Alankar Plaza, Vidyadhar Nagar, Jaipur"
+                  src="https://maps.google.com/maps?q=F51%20Alankar%20Plaza%20Vidyadhar%20Nagar%20Jaipur%20Rajasthan%20302039&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  className="w-full h-[300px] border-0"
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
             </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Enquiry Form & CTA Section */}
-      <section className="bg-[#1D3557] py-12 md:py-16 relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-[#FFB400]/20 blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 rounded-full bg-blue-400/10 blur-3xl"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            
-            {/* CTA Text */}
-            <div className="text-left text-white space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-2">Have Questions? Let's Talk!</h2>
-              <p className="text-slate-300 text-lg max-w-xl">
-                Get connected with a dedicated CA today and ensure you get the right advice for your business and personal taxes. Share your details and we will get back to you within 24 hours.
-              </p>
-              
-              <div className="flex gap-4 items-center">
-                <button onClick={() => handleWhatsAppRedirect('General Enquiry')} className="bg-[#FFB400] text-[#1D3557] font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:bg-[#e6a200] transition transform hover:-translate-y-1">
-                  Chat on WhatsApp
-                </button>
-                <a href="tel:+919783699635" className="bg-white/10 hover:bg-white/20 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg backdrop-blur-sm transition border border-white/20">
-                  Call Us
-                </a>
-              </div>
-            </div>
-
-            {/* Form */}
-            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-2xl relative w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
-               <h3 className="text-2xl font-bold text-slate-900 mb-6">Request a Callback</h3>
-               {isFormSubmitted ? (
-                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-6 text-center space-y-4">
-                   <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto text-amber-600">
-                     <CheckCircle2 className="w-8 h-8" />
-                   </div>
-                   <h4 className="text-xl font-bold text-amber-800">Thank You!</h4>
-                   <p className="text-amber-700 text-sm">
-                     We have received your request. Our expert will call you shortly.
-                   </p>
-                   <button 
-                     onClick={() => setIsFormSubmitted(false)}
-                     className="mt-4 text-amber-600 hover:text-amber-800 font-semibold text-sm transition"
-                   >
-                     Submit Another Request
-                   </button>
-                 </div>
-               ) : (
-                 <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setIsFormSubmitted(true); }}>
-                   <div>
-                     <label className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
-                     <input type="text" required placeholder="John Doe" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition" />
-                   </div>
-                   <div>
-                     <label className="block text-sm font-medium text-slate-700 mb-1">Mobile Number</label>
-                     <input type="tel" required placeholder="+91 9876543210" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition" />
-                   </div>
-                   <div>
-                     <label className="block text-sm font-medium text-slate-700 mb-1">Service Required</label>
-                     <select className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition">
-                       <option>ITR Filing</option>
-                       <option>GST Registration & Filing</option>
-                       <option>Company Registration</option>
-                       <option>Tax Planning Consultation</option>
-                       <option>Other</option>
-                     </select>
-                   </div>
-                   <button type="submit" className="w-full bg-[#1D3557] hover:bg-[#162a45] text-white font-bold py-3 rounded-lg transition-colors mt-2">
-                     Submit Request
-                   </button>
-                 </form>
-               )}
-            </div>
-
           </div>
         </div>
       </section>

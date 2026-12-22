@@ -149,27 +149,23 @@ export default function GSTLeadHub() {
 
         {/* Hero Content */}
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-          {/* Eyebrow / Tagline in Orange */}
-          <div className="text-[#E86D24] font-bold text-base sm:text-lg md:text-xl tracking-tight mb-3 flex items-center gap-1.5">
-            <span>Let's get you started</span>
-          </div>
+          <p className="text-[#E86D24] font-bold text-base sm:text-lg tracking-tight mb-3">
+            Let&apos;s get you started
+          </p>
 
-          {/* Bold Headline */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-5">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2537] tracking-tight leading-[1.15] mb-5">
             Fast-Track GST Registration &amp; CA Compliance
           </h2>
 
-          {/* Subtitle */}
-          <p className="text-slate-600 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10 font-normal">
-            Upgrade to our dedicated Chartered Accountant network for seamless, efficient 
-            GST registration, timely return filing, and enhanced tax savings.
+          <p className="text-slate-600 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10">
+            Dedicated Chartered Accountant support in Jaipur for new GST registration, monthly return filing, and notice replies.
           </p>
 
-          {/* CTA Buttons - Matching Screenshot (Solid Orange + Outline Orange with Chevron) */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
             <button
+              type="button"
               onClick={scrollToForm}
-              className="w-full sm:w-auto bg-[#E86D24] hover:bg-[#D45E18] active:scale-[0.98] text-white font-bold py-3.5 px-8 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-orange-600/20 transition-all text-base cursor-pointer"
+              className="w-full sm:w-auto bg-[#E86D24] hover:bg-[#D45E18] text-white font-bold py-3.5 px-8 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-orange-600/20 transition-colors text-base cursor-pointer whitespace-nowrap"
             >
               <span>Get GST Number</span>
               <ChevronRight className="w-5 h-5 stroke-[2.5]" />
@@ -177,92 +173,84 @@ export default function GSTLeadHub() {
 
             <a
               href="tel:+919783699635"
-              className="w-full sm:w-auto bg-white/90 hover:bg-orange-50/80 active:scale-[0.98] border-2 border-[#E86D24] text-[#E86D24] font-bold py-3.5 px-8 rounded-xl flex items-center justify-center gap-2 transition-all text-base cursor-pointer shadow-sm"
+              className="w-full sm:w-auto bg-white hover:bg-orange-50 border-2 border-[#E86D24] text-[#E86D24] font-bold py-3.5 px-8 rounded-xl flex items-center justify-center gap-2 transition-colors text-base whitespace-nowrap"
             >
               <span>Talk to CA Expert</span>
               <ChevronRight className="w-5 h-5 stroke-[2.5]" />
             </a>
           </div>
 
-          {/* Trust Badges under CTA */}
           <div className="mt-8 pt-6 border-t border-orange-200/50 w-full flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-600 font-medium">
-            <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span>3-5 Days Guaranteed Approval</span>
-            </div>
-            <div className="flex items-center gap-2">
+              3–7 Working Days Filing
+            </span>
+            <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span>Zero-Query Documentation</span>
-            </div>
-            <div className="flex items-center gap-2">
+              HSN &amp; Address Verification
+            </span>
+            <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span>Jaipur Local Office &amp; Pan-India Support</span>
-            </div>
+              Jaipur Office &amp; Pan-India Online
+            </span>
           </div>
         </div>
       </div>
 
-      {/* 
-        INTERACTIVE GST SERVICE SELECTOR & DIRECT CONSULTATION 
-        Styled in Clean Off-White / Peach & Slate matching the theme
-      */}
-      <div id="gst-action-container" className="mt-10 bg-white rounded-3xl p-6 sm:p-10 border border-orange-100 shadow-xl shadow-slate-100">
-        
-        {/* Section Title */}
+      {/* Interactive GST Service Selector */}
+      <div id="gst-action-container" className="mt-10 bg-white rounded-3xl p-6 sm:p-10 border border-orange-100 shadow-lg shadow-slate-100">
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#E86D24] bg-orange-50 px-3.5 py-1.5 rounded-full border border-orange-200/60 inline-block mb-2">
-            Select Your Business Requirement
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <p className="text-xs font-bold text-[#E86D24] mb-1.5">Select Your Business Requirement</p>
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F2537]">
             Choose Your Required GST Service
           </h3>
-          <p className="text-slate-500 text-xs sm:text-sm mt-1.5">
+          <p className="text-slate-500 text-sm mt-1.5">
             Transparent flat pricing with direct Chartered Accountant guidance from start to finish.
           </p>
         </div>
 
-        {/* GST Services Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
           {gstServices.map((svc) => (
-            <div
+            <button
+              type="button"
               key={svc.id}
               onClick={() => {
                 setSelectedService(svc.id);
                 setShowConsultForm(true);
               }}
-              className={`cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between relative overflow-hidden ${
+              className={`text-left cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between ${
                 selectedService === svc.id
                   ? 'border-[#E86D24] bg-[#FFF8F3] shadow-md shadow-orange-500/10 ring-2 ring-[#E86D24]/20'
-                  : 'border-slate-100 bg-slate-50/50 hover:border-orange-200 hover:bg-orange-50/30'
+                  : 'border-slate-200/80 bg-white hover:border-orange-200 hover:bg-orange-50/30'
               }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <h4 className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+                  <h4 className="font-bold text-[#0F2537] text-sm sm:text-base leading-snug">
                     {svc.label}
                   </h4>
                   {selectedService === svc.id && (
-                    <span className="bg-[#E86D24] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="text-[#E86D24] text-xs font-bold shrink-0">
                       Selected
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                <p className="text-xs text-slate-600 leading-relaxed mb-4">
                   {svc.desc}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between">
+              <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between w-full">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Starting At</span>
-                  <span className="text-lg font-extrabold text-slate-900">{svc.price}</span>
+                  <span className="text-[11px] font-medium text-slate-500 block">Starting At</span>
+                  <span className="text-lg font-extrabold text-[#0F2537] tabular-nums">{svc.price}</span>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-1 rounded-lg">
                   <Clock className="w-3.5 h-3.5 text-[#E86D24]" />
                   {svc.turnaround}
                 </span>
               </div>
-            </div>
+            </button>
           ))}
         </div>
 

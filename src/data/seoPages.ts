@@ -14,12 +14,12 @@ export const seoPagesData: Record<string, SEOPage> = {
   "gst-registration-vidyadhar-nagar-jaipur": {
     slug: "gst-registration-vidyadhar-nagar-jaipur",
     pageTitle: "GST Registration in Vidyadhar Nagar, Jaipur",
-    metaTitle: "GST Registration in Vidyadhar Nagar, Jaipur | KarSeva",
-    metaDescription: "Get GST registration done quickly in Vidyadhar Nagar, Jaipur with KarSeva's expert CA team. Online or in-person assistance, affordable pricing, fast approval.",
-    introduction: "Looking for reliable GST registration services in Vidyadhar Nagar, Jaipur? KarSeva offers complete, hassle-free GST registration for small businesses, shop owners, freelancers, and e-commerce sellers based in and around Jaipur.",
+    metaTitle: "GST Registration Vidyadhar Nagar Jaipur | ₹1,499 – KarSeva",
+    metaDescription: "Get GST registration in Vidyadhar Nagar (Vidhyadhar Nagar), Jaipur for ₹1,499. Walk in at F51 Alankar Plaza near GST office or apply online. Call +919783699635.",
+    introduction: "Looking for fast, error-free GST registration in Vidyadhar Nagar (also searched as Vidhyadhar Nagar), Jaipur? KarSeva handles complete REG-01 filing, address verification, and officer query replies from our office at F51 Alankar Plaza, Central Spine — right in Vidyadhar Nagar.",
     paragraphs: [
-      "Our office is located right in Vidyadhar Nagar, so you can walk in for a face-to-face consultation, or complete the entire process online from the comfort of your home. Our expert Chartered Accountants handle documentation, verification, and follow-up with the GST department so you don't have to worry about delays or errors.",
-      "GST registration is a crucial step towards formalizing your business. It allows you to claim Input Tax Credit (ITC), register on major e-commerce platforms, and build trust with your buyers. At KarSeva, we ensure your application is filled correctly the first time to avoid queries or rejections from tax officers."
+      "Our office is located at F51 Alankar Plaza, Central Spine, Vidyadhar Nagar, Jaipur (302039), making it convenient for shopkeepers, traders, coaches, and industrial units near VKIA and Sikar Road to walk in or finish everything over WhatsApp. We also guide clients on documents needed for the GST office in Vidyadhar Nagar, Jaipur.",
+      "GST registration lets you issue tax invoices, claim Input Tax Credit (ITC), and sell on Amazon, Flipkart, or Meesho. At KarSeva, our Chartered Accountants verify your electricity bill, rent agreement, and NOC before filing so your application is approved in 3 to 7 working days without unnecessary rejection."
     ],
     bulletTitle: "Why choose KarSeva for GST Registration in Jaipur:",
     bullets: [
@@ -113,12 +113,12 @@ export const seoPagesData: Record<string, SEOPage> = {
   "trademark-registration-jaipur": {
     slug: "trademark-registration-jaipur",
     pageTitle: "Trademark Registration in Jaipur",
-    metaTitle: "Trademark Registration in Jaipur | Online Cost & Process | KarSeva",
-    metaDescription: "Protect your brand with trademark registration in Jaipur. KarSeva offers affordable, fast trademark filing with expert legal support.",
-    introduction: "Protect your brand name, logo, or slogan with professional trademark registration services from KarSeva in Jaipur. A registered trademark gives you legal ownership and protection against misuse by competitors.",
+    metaTitle: "Trademark Registration Jaipur | ₹1,999 + Govt Fee | KarSeva",
+    metaDescription: "Trademark registration in Jaipur starts at ₹1,999 (+ govt fee). Free IP India name search, same-day Form TM-A filing & ™ symbol use. Call +919783699635.",
+    introduction: "Protect your brand name, logo, or slogan with affordable trademark registration in Jaipur from KarSeva. Filing Form TM-A starts at ₹1,999 professional fee plus official government fees, letting you use the ™ symbol right after acknowledgement.",
     paragraphs: [
-      "Our legal team handles the complete trademark process — search, application filing, objection handling, and follow-up — ensuring a smooth registration experience whether you're a startup, small business, or established company.",
-      "A trademark is a valuable intangible asset that appreciates over time. As your business grows, your brand name becomes highly valuable. Securing a trademark ensures that no one else can copy your reputation and profit off your hard work."
+      "Our Vidyadhar Nagar, Jaipur team handles the entire IP India trademark process — availability and class search, Form TM-A filing, examination objection replies, and renewals — for shops, D2C brands, coaching institutes, and startups across Jaipur and Rajasthan.",
+      "Government fees are ₹4,500 per class for individuals, MSME/Udyam holders, and recognized startups (or ₹9,000 for other companies). Securing your brand early prevents competitors in Jaipur from copying your business name or logo."
     ],
     bulletTitle: "Our trademark services include:",
     bullets: [
@@ -247,12 +247,12 @@ export const seoPagesData: Record<string, SEOPage> = {
   "ca-in-vidyadhar-nagar-jaipur": {
     slug: "ca-in-vidyadhar-nagar-jaipur",
     pageTitle: "Chartered Accountant (CA) in Vidyadhar Nagar, Jaipur",
-    metaTitle: "Best CA in Vidyadhar Nagar Jaipur | Expert Chartered Accountants",
-    metaDescription: "Looking for the best CA in Vidyadhar Nagar, Jaipur? KarSeva offers professional income tax, GST, accounting, and business registration services.",
-    introduction: "Finding a qualified and trustworthy Chartered Accountant (CA) in Vidyadhar Nagar, Jaipur is now easier than ever. KarSeva brings a dedicated team of experienced accounting and tax professionals right to your doorstep.",
+    metaTitle: "CA in Vidyadhar Nagar Jaipur | GST, ITR & Audit – KarSeva",
+    metaDescription: "Need a trusted CA in Vidyadhar Nagar (Vidhyadhar Nagar), Jaipur? Visit KarSeva at F51 Alankar Plaza for GST (₹1,499), ITR (₹499) & audit. Call +919783699635.",
+    introduction: "Looking for an experienced Chartered Accountant (CA) in Vidyadhar Nagar (also searched as Vidhyadhar Nagar), Jaipur? KarSeva works directly with individuals, traders, coaching institutes, and startups from F51 Alankar Plaza, Central Spine, Jaipur 302039.",
     paragraphs: [
-      "Whether you are looking to manage your retail shop's books, incorporate a corporate startup, or file your personal income tax returns, our Vidyadhar Nagar CAs provide the highest tier of service. We maintain a local corporate office to ensure in-person trust, combined with state-of-the-art digital tools.",
-      "We offer comprehensive assistance covering tax audits, company representation, response to department notices, book bookkeeping, and long-term financial planning."
+      "Skip anonymous online call centers. Visit our Vidyadhar Nagar office Monday to Saturday (10:00–19:00) for personal ITR filing, GST registration, monthly returns, business accounting, and tax audits — or share your documents securely on WhatsApp.",
+      "We also handle Income Tax and GST notice replies, company incorporation, trademark registration, and representation for clients across Vidyadhar Nagar, Murlipura, Shastri Nagar, VKIA, Sikar Road, Vaishali Nagar, and Mansarovar."
     ],
     bulletTitle: "Services Provided by our Vidyadhar Nagar CAs:",
     bullets: [
@@ -778,8 +778,8 @@ export const seoPagesData: Record<string, SEOPage> = {
   "how-to-check-itr-refund-status-online": {
     slug: "how-to-check-itr-refund-status-online",
     pageTitle: "How to Check Income Tax (ITR) Refund Status Online",
-    metaTitle: "Check ITR Refund Status Online | Step-by-Step Tutorial",
-    metaDescription: "Learn how to track your income tax refund status online using your PAN card. Understand status terms like processed, adjusted, or failed.",
+    metaTitle: "How to Check ITR Refund Status Online (PAN) | KarSeva Guide",
+    metaDescription: "Check your ITR refund status online in 2 minutes using your PAN. Fix 'Refund Failed', 'Adjusted', or delayed CPC refunds with KarSeva CA help in Jaipur.",
     introduction: "E-filed your tax return and waiting for your refund? KarSeva guides you on how to instantly check your ITR refund status online using your PAN card and the tax portal.",
     paragraphs: [
       "Tax refunds are directly credited to your pre-validated bank account via ECS once your ITR is processed by CPC Bengaluru. Processing can take anywhere from 1 day to 45 days after successful e-verification.",
@@ -942,8 +942,8 @@ export const seoPagesData: Record<string, SEOPage> = {
   "how-to-get-gst-number-for-online-business": {
     slug: "how-to-get-gst-number-for-online-business",
     pageTitle: "How to Get a GST Number for Online Business in India",
-    metaTitle: "Get GST Number for Online Business Online | KarSeva",
-    metaDescription: "Learn how to get a GST number to sell on e-commerce marketplaces or launch your own online brand. 100% online, affordable CA service.",
+    metaTitle: "How to Get GST Number for Online Business (₹1,499) | KarSeva",
+    metaDescription: "Need a GST number for Amazon, Flipkart, Meesho, or your online store? Get complete REG-01 filing & approval in 3–7 days for ₹1,499 with KarSeva CAs.",
     introduction: "Planning to start an online store or sell products on marketplaces like Amazon, Flipkart, and Meesho? KarSeva helps you secure a GST number quickly to kickstart your e-commerce journey.",
     paragraphs: [
       "Under Indian tax laws, compulsory GST registration is required for any merchant engaged in inter-state e-commerce, even if your sales volume is zero. A valid GSTIN acts as the gateway to integrate with online payment gateways and register on merchant platforms.",
