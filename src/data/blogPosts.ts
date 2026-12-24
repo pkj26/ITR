@@ -228,8 +228,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'tax-saving-deductions-beyond-80c-india',
     title: 'Top Tax-Saving Deductions Beyond Section 80C You Must Know',
-    metaTitle: 'Tax-Saving Deductions Beyond 80C in India | KarSeva',
-    metaDescription: 'Discover the best tax-saving deductions beyond Section 80C under the Indian Income Tax Act. Save tax on health insurance, NPS, home loans, and more.',
+    metaTitle: 'How to Save Tax Other Than 80C | Income Tax Saving Limits 2026',
+    metaDescription: 'Learn how to save tax beyond Section 80C in India. Check 2026 income tax saving limits for 80D health insurance, NPS 80CCD(1B), home loan & HRA exemptions.',
     publishDate: 'July 10, 2026',
     readTime: '5 min read',
     author: 'CA Prakash Sharma',
@@ -1296,8 +1296,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'itr-filing-charges-india',
     title: 'ITR Filing Charges in India — What You Should Pay (2026)',
-    metaTitle: 'ITR Filing Charges in India — What You Should Pay (2026)',
-    metaDescription: 'How much does ITR filing cost in India? Understand pricing by income type, what affects fees, and free vs paid filing. Transparent pricing at KarSeva.',
+    metaTitle: 'Online ITR Filing Fees in India (From ₹499) – 2026 Guide',
+    metaDescription: 'Compare online ITR filing fees in India for salaried, freelancer, rental & business returns. Clear CA-assisted pricing starting at ₹499 with KarSeva.',
     publishDate: 'July 19, 2026',
     readTime: '5 min read',
     author: 'CA Amit Verma',
@@ -1377,8 +1377,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'how-to-file-itr-for-stock-market-income',
     title: 'How to File ITR for Stock Market Income in India (2026)',
-    metaTitle: 'How to File ITR for Stock Market Income in India (2026)',
-    metaDescription: 'Trading or investing in stocks? Learn how intraday, delivery, and F&O income are taxed and which ITR to file. Get it filed correctly with KarSeva.',
+    metaTitle: 'Income Tax Return for Share Trading & Stocks (2026 Guide)',
+    metaDescription: 'How to file income tax return for share trading in India. Covers intraday, delivery STCG/LTCG, F&O business income & correct ITR form selection.',
     publishDate: 'July 19, 2026',
     readTime: '7 min read',
     author: 'CA Prakash Sharma',
@@ -1734,8 +1734,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'itr-filing-for-fo-trading-losses',
     title: 'ITR Filing for F&O Trading Losses in India (2026 Guide)',
-    metaTitle: 'ITR Filing for F&O Trading Losses in India (2026 Guide)',
-    metaDescription: 'Had F&O losses? Learn how to report them, carry forward losses, audit rules & which ITR to file. Avoid notices — file correctly with KarSeva.',
+    metaTitle: 'F&O Loss in ITR: How to Report & Carry Forward (2026)',
+    metaDescription: 'Had an F&O loss in trading? Learn how to file income tax return for F&O losses in ITR-3, carry forward for 8 years & check Section 44AB audit rules.',
     publishDate: 'July 19, 2026',
     readTime: '6 min read',
     author: 'CA Prakash Sharma',

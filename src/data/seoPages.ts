@@ -246,13 +246,13 @@ export const seoPagesData: Record<string, SEOPage> = {
   // LOCAL JAIPUR / VIDYADHAR NAGAR ADDITIONAL KEYWORDS
   "ca-in-vidyadhar-nagar-jaipur": {
     slug: "ca-in-vidyadhar-nagar-jaipur",
-    pageTitle: "Chartered Accountant (CA) in Vidyadhar Nagar, Jaipur",
-    metaTitle: "CA in Vidyadhar Nagar Jaipur | GST, ITR & Audit – KarSeva",
-    metaDescription: "Need a trusted CA in Vidyadhar Nagar (Vidhyadhar Nagar), Jaipur? Visit KarSeva at F51 Alankar Plaza for GST (₹1,499), ITR (₹499) & audit. Call +919783699635.",
-    introduction: "Looking for an experienced Chartered Accountant (CA) in Vidyadhar Nagar (also searched as Vidhyadhar Nagar), Jaipur? KarSeva works directly with individuals, traders, coaching institutes, and startups from F51 Alankar Plaza, Central Spine, Jaipur 302039.",
+    pageTitle: "CA Firm in Vidyadhar Nagar (VDN), Jaipur – KarSeva",
+    metaTitle: "CA in Vidyadhar Nagar (VDN) Jaipur | CA Firm – KarSeva",
+    metaDescription: "Trusted CA firm in Vidyadhar Nagar (Vidhyadhar Nagar / VDN), Jaipur. Visit F51 Alankar Plaza for GST (₹1,499), ITR (₹499), trademark & audit. +919783699635.",
+    introduction: "Looking for an experienced Chartered Accountant or CA firm in Vidyadhar Nagar (Vidhyadhar Nagar / VDN), Jaipur? KarSeva works directly with individuals, traders, coaching institutes, and startups from F51 Alankar Plaza, Central Spine, Jaipur 302039.",
     paragraphs: [
-      "Skip anonymous online call centers. Visit our Vidyadhar Nagar office Monday to Saturday (10:00–19:00) for personal ITR filing, GST registration, monthly returns, business accounting, and tax audits — or share your documents securely on WhatsApp.",
-      "We also handle Income Tax and GST notice replies, company incorporation, trademark registration, and representation for clients across Vidyadhar Nagar, Murlipura, Shastri Nagar, VKIA, Sikar Road, Vaishali Nagar, and Mansarovar."
+      "Skip anonymous online call centers. Visit our Vidyadhar Nagar (VDN) office Monday to Saturday (10:00–19:00) for personal ITR filing (from ₹499), GST registration (₹1,499), monthly returns, business accounting, and tax audits — or share your documents securely on WhatsApp.",
+      "We also handle Income Tax and GST notice replies, company incorporation, partnership firm registration, trademark registration, and representation for clients across Vidyadhar Nagar, Murlipura, Shastri Nagar, VKIA, Sikar Road, Vaishali Nagar, and Mansarovar."
     ],
     bulletTitle: "Services Provided by our Vidyadhar Nagar CAs:",
     bullets: [
@@ -312,21 +312,21 @@ export const seoPagesData: Record<string, SEOPage> = {
   },
   "best-ca-near-vidyadhar-nagar-jaipur": {
     slug: "best-ca-near-vidyadhar-nagar-jaipur",
-    pageTitle: "Best CA Near Vidyadhar Nagar, Jaipur",
-    metaTitle: "Best CA Near Vidyadhar Nagar Jaipur | KarSeva",
-    metaDescription: "Searching for the best CA near Vidyadhar Nagar, Jaipur? Meet KarSeva's highly rated tax and company registration experts for premium services.",
-    introduction: "Stop searching for 'best CA near me'. KarSeva is the highest-rated tax filing and business advisory platform in Vidyadhar Nagar, Jaipur, trusted by thousands of local merchants and service providers.",
+    pageTitle: "Best CA in Vidyadhar Nagar, Jaipur",
+    metaTitle: "Best CA in Vidyadhar Nagar Jaipur | KarSeva CA Firm",
+    metaDescription: "Looking for the best CA in Vidyadhar Nagar (Vidhyadhar Nagar), Jaipur? Direct CA desk at F51 Alankar Plaza for ITR (₹499), GST (₹1,499) & audit. +919783699635.",
+    introduction: "Searching for the best CA in Vidyadhar Nagar (Vidhyadhar Nagar / VDN), Jaipur? KarSeva offers direct Chartered Accountant access for local shops, professionals, and startups from our office at F51 Alankar Plaza, Central Spine, Jaipur 302039.",
     paragraphs: [
-      "Our firm is built on local reliability and global technology. We understand that local businesses in Jaipur need hands-on help with accounting, GST billing, and tax submissions. That's why we have established our core service center in the heart of Vidyadhar Nagar.",
-      "From retail shops in Sector 1 to startups across Jaipur, we deliver professional accounting advice, customized compliance calendars, and transparent billing."
+      "Our firm combines in-person Jaipur reliability with fast WhatsApp & online filing. We help local businesses in Vidyadhar Nagar, VKIA, Sikar Road, and Murlipura with accounting, GST billing, monthly returns, and tax filing without call-center delays.",
+      "From retail shops in Sector 1–10 to coaching institutes and growing startups across Jaipur, we deliver clear advice, timely compliance reminders, and upfront fees."
     ],
-    bulletTitle: "What makes KarSeva the top CA platform in Vidyadhar Nagar:",
+    bulletTitle: "Why Jaipur clients choose KarSeva in Vidyadhar Nagar:",
     bullets: [
-      "5-star rated service with verified Google customer reviews",
-      "Physical presence combined with digital speed and security",
-      "Highly competitive fees compared to traditional local firms",
-      "Instant access to a team of CAs, legal experts, and company secretaries",
-      "Dedicated client portal for absolute document privacy"
+      "Transparent flat-fee quotes shared upfront before filing starts",
+      "Walk-in office at F51 Alankar Plaza plus WhatsApp online support",
+      "Direct Chartered Accountant review on ITR, GST, and notice replies",
+      "Dedicated support for shops, coaching centres, traders & startups",
+      "Open Monday to Saturday, 10:00 AM to 07:00 PM"
     ],
     faqs: [
       {
@@ -346,12 +346,12 @@ export const seoPagesData: Record<string, SEOPage> = {
   "gst-return-filing-jaipur": {
     slug: "gst-return-filing-jaipur",
     pageTitle: "GST Return Filing Services in Jaipur",
-    metaTitle: "GST Return Filing in Jaipur | Monthly Return Filing CA | KarSeva",
-    metaDescription: "Reliable GST return filing services in Jaipur. Get GSTR-1, GSTR-3B, GSTR-9 filed on time by KarSeva's expert GST CAs. Avoid penalties.",
-    introduction: "Ensure 100% compliance and zero late fees with KarSeva's professional GST return filing services in Jaipur. We manage your regular GSTR-1, GSTR-3B, and GSTR-9 filings seamlessly.",
+    metaTitle: "GST Return Filing in Jaipur | Monthly GSTR-1 & 3B – KarSeva",
+    metaDescription: "Timely GST return filing in Jaipur for shops, traders & startups. Monthly GSTR-1, GSTR-3B, GSTR-2B reconciliation & GSTR-9 by Jaipur CAs. +919783699635.",
+    introduction: "Ensure timely compliance and zero late fees with KarSeva's GST return filing in Jaipur (plans starting at ₹7,999/year). We manage regular GSTR-1, GSTR-3B, CMP-08, and GSTR-9 filings from our Vidyadhar Nagar office and online across Mansarovar, Vaishali Nagar, VKIA, and Sitapura.",
     paragraphs: [
-      "GST rules are dynamic, and missing deadlines can attract heavy daily penalties. Our Jaipur-based GST specialists verify all your sales and purchase invoices, perform accurate input tax credit (ITC) reconciliation, and file returns with perfect accuracy.",
-      "We help businesses in Jaipur claim maximum legitimate ITC on business purchases, reconcile discrepancies with vendor filings (GSTR-2B), and maintain a clean compliance profile."
+      "GST rules are dynamic, and missing deadlines can attract daily late fees and interest. Our Jaipur-based GST specialists verify all your sales and purchase invoices, perform accurate Input Tax Credit (ITC) reconciliation, and file returns on time.",
+      "We help businesses in Jaipur claim eligible ITC on business purchases, reconcile discrepancies with vendor filings (GSTR-2B), and maintain a clean compliance profile."
     ],
     bulletTitle: "Our comprehensive GST compliance services:",
     bullets: [
@@ -679,9 +679,9 @@ export const seoPagesData: Record<string, SEOPage> = {
   },
   "gst-registration-documents-required-india": {
     slug: "gst-registration-documents-required-india",
-    pageTitle: "GST Registration Documents Required in India",
-    metaTitle: "GST Registration Documents Required | Complete Checklist",
-    metaDescription: "Find the complete list of documents required for GST registration of sole proprietorships, partnerships, and private limited companies in India.",
+    pageTitle: "Which Documents Are Required for GST Registration in India?",
+    metaTitle: "Documents Required for GST Registration (2026 Checklist)",
+    metaDescription: "Which documents are required for GST registration in India? Complete checklist for proprietors, partnerships, Pvt Ltd & rented offices to avoid REG-03 notice.",
     introduction: "Before applying for a Goods and Services Tax (GST) number, collecting the correct documents is essential. KarSeva provides an exhaustive, up-to-date checklist of documents required for hassle-free GST approval.",
     paragraphs: [
       "The specific files required depend directly on your business constitution. Having mismatched addresses, blur scans, or missing NOC files are the primary reasons why tax officers issue clarification notices (REG-03).",
@@ -712,20 +712,20 @@ export const seoPagesData: Record<string, SEOPage> = {
   "itr-filing-last-date-extension-india": {
     slug: "itr-filing-last-date-extension-india",
     pageTitle: "ITR Filing Last Date & Extension Updates in India",
-    metaTitle: "ITR Filing Last Date & Extension Updates | KarSeva",
-    metaDescription: "Stay updated with the latest notifications on ITR filing deadlines, late fees under Section 234F, and extension alerts from CBDT.",
-    introduction: "Missing the Income Tax Return (ITR) deadline can lead to financial losses and legal penalties. KarSeva keeps you updated with the latest timeline notifications and extension alerts from the Income Tax Department.",
+    metaTitle: "ITR Filing Last Date & Extension Updates (FY 2025-26)",
+    metaDescription: "Check current ITR filing last dates, belated return deadlines, Section 234F late fees & CBDT extension updates. File on time or belated with KarSeva.",
+    introduction: "Missing the Income Tax Return (ITR) deadline can lead to financial losses and late fees. KarSeva keeps you updated with current filing deadlines, belated return rules, updated return (ITR-U) windows, and CBDT extension alerts.",
     paragraphs: [
-      "The standard due date for individual, salaried, and non-audit taxpayers to file their ITR is July 31st of the assessment year. Filing after this date attracts late fees under Section 234F, and disqualifies you from carrying forward business or capital losses.",
-      "While the Central Board of Direct Taxes (CBDT) occasionally extends these deadlines due to portal technical errors, relying on extensions is risky. File early to ensure clean processing."
+      "The standard due date for individual, salaried, and non-audit taxpayers to file their ITR is July 31st of the assessment year (October 31st for tax audit cases). Filing after this date attracts late fees under Section 234F, and prevents carrying forward business or capital losses.",
+      "Missed an earlier year such as FY 2023-24 (AY 2024-25)? While regular and belated deadlines have passed, eligible taxpayers can still file an Updated Return (ITR-U) under Section 139(8A) with additional tax. Always check official CBDT circulars before relying on deadline extensions."
     ],
     bulletTitle: "Consequences of filing ITR after the due date:",
     bullets: [
       "Late fee of ₹5,000 under Section 234F (reduced to ₹1,000 if total income is under ₹5 Lakhs)",
-      "Interest on outstanding tax tax under Section 234A at 1% per month",
+      "Interest on outstanding tax under Section 234A at 1% per month",
       "Inability to carry forward short-term and long-term capital losses to future years",
       "Significant delay in receiving your eligible income tax refund",
-      "Increased chances of tax scrutiny and assessment notices"
+      "Missed past year? Check eligibility for Updated Return (ITR-U) u/s 139(8A)"
     ],
     faqs: [
       {
@@ -733,24 +733,24 @@ export const seoPagesData: Record<string, SEOPage> = {
         answer: "A standard late filing fee of ₹5,000 is levied under Section 234F, which is capped at ₹1,000 for taxpayers with total income below ₹5 Lakhs."
       },
       {
-        question: "What is a Belated Return?",
-        answer: "A return filed after the original due date but before December 31st of the assessment year is called a Belated Return."
+        question: "Can I still file a missed ITR for 2024 (AY 2024-25)?",
+        answer: "Yes, if eligible, you may file an Updated Return (ITR-U) under Section 139(8A) within the statutory window by paying applicable additional tax. Refunds cannot be claimed via ITR-U."
       },
       {
-        question: "Can CBDT extend the tax deadline?",
-        answer: "Yes, CBDT has the authority to issue extension orders, but it is highly recommended to file before July 31st to avoid system traffic and late fees."
+        question: "How do I apply for an ITR filing extension?",
+        answer: "Individual taxpayers cannot apply for a personal extension on the portal. Deadlines are extended only when the CBDT issues an official notification or circular."
       }
     ]
   },
   "gst-late-fee-calculator-india": {
     slug: "gst-late-fee-calculator-india",
-    pageTitle: "GST Late Fee Calculator & Rules in India",
-    metaTitle: "GST Late Fee Calculator Online | Current Late Fee Rules",
-    metaDescription: "Calculate your pending GST late fees for GSTR-1 and GSTR-3B. Learn current relief schemes, maximum caps, and daily late filing penalties.",
-    introduction: "Filing your GSTR-1 or GSTR-3B late? KarSeva provides a comprehensive guide and calculator to understand the late fees, maximum capping, and interest penalties on delayed GST filings.",
+    pageTitle: "GST Late Fee Calculator & Rules (जीएसटी विलंब शुल्क)",
+    metaTitle: "GST Late Fee Calculator & Rules | जीएसटी विलंब शुल्क (2026)",
+    metaDescription: "Calculate GST late fees (जीएसटी विलंब शुल्क) for GSTR-1 & GSTR-3B. Check ₹20/₹50 daily rules, max caps (₹500–₹10,000) & 18% interest.",
+    introduction: "Filing your GSTR-1 or GSTR-3B late? KarSeva explains the GST late fee (जीएसटी विलंब शुल्क), maximum capping, and 18% interest penalties on delayed filings — so you can clear pending returns accurately.",
     paragraphs: [
-      "GST late fees are automated and must be paid when filing subsequent returns. The government has rationalized late fees to help small businesses, capping the maximum penalties based on annual turnover and tax liabilities.",
-      "In addition to late fees, an interest of 18% per annum is payable on the net cash tax liability if tax payments are delayed beyond the due date. Calculating this correctly helps clear tax dues smoothly."
+      "GST late fees are automated and must be paid when filing subsequent returns. The government has rationalized late fees to help small businesses, capping maximum penalties based on annual turnover and tax liabilities.",
+      "सरल भाषा में (जीएसटी विलंब शुल्क): Nil रिटर्न देर से भरने पर ₹20 प्रतिदिन (₹10 CGST + ₹10 SGST, अधिकतम ₹500) और टैक्स वाले रिटर्न पर टर्नओवर के अनुसार ₹50 प्रतिदिन लगता है। साथ ही बकाया कैश टैक्स पर 18% वार्षिक ब्याज देना होता है।"
     ],
     bulletTitle: "Current GST Late Fee Structure (capped):",
     bullets: [
@@ -762,8 +762,8 @@ export const seoPagesData: Record<string, SEOPage> = {
     ],
     faqs: [
       {
-        question: "Can GST late fees be waived?",
-        answer: "Late fees can only be waived if the government issues a specific amnesty scheme notification. Otherwise, they must be paid online."
+        question: "जीएसटी विलंब शुल्क (GST Late Fee) कितना लगता है?",
+        answer: "Nil रिटर्न के लिए ₹20 प्रतिदिन (अधिकतम ₹500) और टैक्स देनदारी वाले रिटर्न पर ₹50 प्रतिदिन (टर्नओवर अनुसार अधिकतम ₹2,000 से ₹10,000 तक) विलंब शुल्क लगता है।"
       },
       {
         question: "Does GSTR-1 have a late fee?",
@@ -842,9 +842,9 @@ export const seoPagesData: Record<string, SEOPage> = {
   },
   "msme-registration-benefits-india": {
     slug: "msme-registration-benefits-india",
-    pageTitle: "MSME / Udyam Registration Benefits in India",
-    metaTitle: "MSME Registration Online India | Benefits & Udyam Portal",
-    metaDescription: "Register your business on the MSME Udyam portal. Secure government benefits, collateral-free loans, 45-day buyer payment laws, and subsidies.",
+    pageTitle: "MSME / Udyam Registration Benefits in India (2026)",
+    metaTitle: "MSME Registration Benefits (2026) | Udyam Portal Guide",
+    metaDescription: "Top benefits of MSME Udyam registration in India: 45-day buyer payment protection, collateral-free CGTMSE loans, 50% trademark rebate & govt tenders.",
     introduction: "Unlock powerful government subsidies, collateral-free loans, and legal protections with MSME (Micro, Small, and Medium Enterprises) Udyam registration through KarSeva.",
     paragraphs: [
       "The Government of India provides extraordinary support to registered MSMEs to boost local manufacturing and services. Udyam registration is fully paperless, free, and valid for a lifetime.",
@@ -1106,34 +1106,34 @@ export const seoPagesData: Record<string, SEOPage> = {
   },
   "partnership-firm-registration-online-india": {
     slug: "partnership-firm-registration-online-india",
-    pageTitle: "Partnership Firm Registration Online in India",
-    metaTitle: "Partnership Firm Registration Online | Drafting Deed | KarSeva",
-    metaDescription: "Register your partnership firm online. Complete drafting of legal partnership deeds, PAN cards, and registration with Registrar of Firms.",
-    introduction: "Starting a business with a partner? KarSeva helps you draft a legally sound Partnership Deed and register your firm with the Registrar of Firms (ROF) online.",
+    pageTitle: "Online Partnership Firm Registration & E-Registration of Firms",
+    metaTitle: "Partnership Firm Registration Online | E-Registration & Deed",
+    metaDescription: "Online partnership firm registration & e-registration of firms in India. Legal partnership deed drafting, firm PAN, notarization & ROF filing. Call +919783699635.",
+    introduction: "Starting a business with partners? KarSeva handles complete online partnership firm registration, partnership deed drafting, and e-registration of firms with the Registrar of Firms (ROF) across Rajasthan and India.",
     paragraphs: [
-      "A Partnership Firm is an excellent legal structure for co-founders seeking minimum compliance and easy setup. The foundation of a strong partnership lies in a detailed Partnership Deed that defines profit sharing, capital contribution, and dispute resolution.",
-      "We handle everything from name checking, stamp duty calculations, deed notarization, firm PAN application, and government ROF registration."
+      "A Partnership Firm is a simple legal structure for co-founders seeking low compliance and quick setup. The foundation of a strong firm is a properly drafted Partnership Deed defining profit sharing, capital contribution, duties, retirement, and dispute resolution clauses.",
+      "Our team handles name availability checks, state stamp duty calculations, notarization guidance, firm PAN card application, and online e-firm registration with the Registrar of Firms (ROF) — including Form A/C filings and official notice responses."
     ],
-    bulletTitle: "Everything included in our Partnership package:",
+    bulletTitle: "Everything included in our online Partnership Firm package:",
     bullets: [
-      "Drafting of customized Partnership Deed by expert legal advocates",
-      "Acquiring legal stamp paper and notarization assistance",
-      "Securing the Partnership Firm's PAN Card and current bank account NOC",
-      "Filing registration application with the Registrar of Firms (ROF)",
-      "Advisory on GST, MSME, and professional tax setups"
+      "Customized Partnership Deed drafting by qualified professionals",
+      "Stamp paper guidance, notarization & partner KYC verification",
+      "Partnership Firm PAN Card & current bank account opening documents",
+      "Online e-registration of firms filing with Registrar of Firms (ROF)",
+      "Support for firm amendments, partner notices, GST & Udyam setup"
     ],
     faqs: [
       {
+        question: "How does online e-registration of a partnership firm work?",
+        answer: "Once the Partnership Deed is drafted, stamped, and signed by all partners, we file Form A online with the state Registrar of Firms (ROF) along with address proof and partner IDs to obtain your registration certificate."
+      },
+      {
         question: "Is it legally compulsory to register a partnership firm?",
-        answer: "Registration is optional, but unregistered firms cannot file lawsuits against third parties or partners to enforce contract terms."
+        answer: "Registration is optional, but unregistered firms cannot file lawsuits against third parties or partners to enforce contract terms. E-registration is strongly recommended for business credibility."
       },
       {
         question: "What is the tax rate on a partnership firm in India?",
-        answer: "Partnership firms are taxed at a flat rate of 30% plus applicable surcharges and education cess."
-      },
-      {
-        question: "Can we convert a partnership firm into a Pvt Ltd company?",
-        answer: "Yes, you can easily convert to a Pvt Ltd company under Section 366 of the Companies Act."
+        answer: "Partnership firms are taxed at a flat rate of 30% plus applicable surcharge and health & education cess, after deducting eligible partner remuneration and interest."
       }
     ]
   },
@@ -1172,30 +1172,30 @@ export const seoPagesData: Record<string, SEOPage> = {
   },
   "digital-signature-certificate-for-gst-filing": {
     slug: "digital-signature-certificate-for-gst-filing",
-    pageTitle: "Digital Signature Certificate (DSC) for GST & MCA Filing",
-    metaTitle: "Class 3 DSC Registration Online | Digital Signature Certificate",
-    metaDescription: "Apply for Class 3 Digital Signature Certificate (DSC) online. Mandatory for company incorporation, e-tendering, income tax, and GST filing.",
-    introduction: "Need a Digital Signature Certificate (DSC) to sign official documents or register a company? KarSeva offers fast, online Class 3 DSC registration anywhere in India.",
+    pageTitle: "Class 3 Digital Signature Certificate (DSC) for GST & MCA",
+    metaTitle: "Class 3 DSC for GST & MCA Filing | डिजिटल सिग्नेचर – KarSeva",
+    metaDescription: "Apply online for Class 3 DSC (डिजिटल सिग्नेचर / डिजिटल GST साइनिंग) for GST, ITR & MCA e-filing. Fast video KYC & USB token delivery across India.",
+    introduction: "Need a Digital Signature Certificate (DSC / डिजिटल सिग्नेचर) to sign GST returns, MCA forms, or e-tenders? KarSeva provides quick online Class 3 DSC registration across India.",
     paragraphs: [
-      "A DSC is a cryptographically secure digital key issued by licensed Certifying Authorities (CAs). Under government rules, a Class 3 DSC is mandatory for filing income tax returns, uploading MCA company filings, executing GST registrations, and submitting e-tenders.",
-      "The process is fully electronic, requiring quick video verification and Aadhaar authentication. Your secure USB token is shipped directly to your physical address."
+      "A Class 3 DSC is a cryptographically secure USB e-Token issued by licensed Certifying Authorities. It is mandatory for companies and LLPs signing GST registrations, GST returns (डिजिटल GST साइनिंग), MCA SPICe+ forms, tax audit reports, and government e-tenders.",
+      "The process is fully online with quick Aadhaar eKYC and a 20-second video verification. Your USB token is dispatched directly to your office or home address."
     ],
     bulletTitle: "Who needs a Class 3 DSC USB Token:",
     bullets: [
       "Company Directors and LLP partners for MCA SPICe+ and annual filings",
-      "Proprietors and authorized signatories for GST registrations",
+      "Proprietors and authorized signatories for GST registrations & returns",
       "Business entities participating in online government e-tenders",
       "Chartered Accountants and Company Secretaries for signing statutory audits",
       "Exporters and importers for paperless customs clearance"
     ],
     faqs: [
       {
-        question: "What is the validity of a Class 3 DSC?",
-        answer: "You can obtain a DSC with a validity of 1, 2, or 3 years. It can be easily renewed upon expiration."
+        question: "GST और MCA फाइलिंग के लिए डिजिटल सिग्नेचर (DSC) कैसे बनवाएं?",
+        answer: "PAN, Aadhaar और 20 सेकंड के वीडियो KYC से ऑनलाइन Class 3 DSC बन जाता है। USB टोकन आपके पते पर कूरियर से भेजा जाता है।"
       },
       {
-        question: "What is video verification in DSC?",
-        answer: "The applicant must record a brief 20-second selfie video reading a statement on screen to verify identity."
+        question: "What is the validity of a Class 3 DSC?",
+        answer: "You can obtain a DSC with a validity of 1, 2, or 3 years. It can be easily renewed upon expiration."
       },
       {
         question: "Is the DSC stored in a normal pendrive?",
@@ -1272,10 +1272,10 @@ export const seoPagesData: Record<string, SEOPage> = {
   },
   "cheapest-company-registration-online-india": {
     slug: "cheapest-company-registration-online-india",
-    pageTitle: "Cheapest Company Registration Online in India",
-    metaTitle: "Cheapest Company Registration Online India | KarSeva",
-    metaDescription: "Incorporate your Private Limited Company at the cheapest cost in India. No hidden charges, fully transparent CA-assisted package.",
-    introduction: "Incorporate your company without burning a hole in your startup budget. KarSeva offers India's cheapest online Pvt Ltd company registration package with complete premium legal support.",
+    pageTitle: "Cheapest Company Registration Online in India (Cost & Fees)",
+    metaTitle: "Cheapest Company Registration Online India | Transparent Cost",
+    metaDescription: "Low-cost online company registration in India with no hidden charges. Compare Pvt Ltd, LLP, OPC & Partnership fees upfront with DSC, DIN & PAN included.",
+    introduction: "Compare online company registration costs clearly before you start. KarSeva offers budget-friendly Pvt Ltd, LLP, OPC, and Partnership firm registration with upfront government fee disclosure and CA-assisted drafting.",
     paragraphs: [
       "We provide a 100% transparent fee structure. Unlike other online agents who trap you with low upfront fees and charge heavily for stamp duty, DSC, or PAN later, we display all government and professional fees clearly.",
       "Our package is optimized to provide maximum value, combining DSC, DIN, name reservation, MOA/AOA drafting, and PAN/TAN cards in one unified budget pricing."
@@ -1338,13 +1338,13 @@ export const seoPagesData: Record<string, SEOPage> = {
   },
   "gst-registration-services-jaipur": {
     slug: "gst-registration-services-jaipur",
-    pageTitle: "GST Registration Jaipur: Fast 3-Day Online Approval",
-    metaTitle: "GST Registration Jaipur | Fast CA Approval | KarSeva",
-    metaDescription: "Apply for GST Registration in Jaipur with KarSeva. Dedicated CA support, document verification, 100% approval guarantee & transparent pricing.",
-    introduction: "Looking to get a new GST number for your shop, manufacturing unit, startup, or freelance service in Jaipur? KarSeva delivers end-to-end GST registration in Jaipur within 3 to 7 working days with zero hassle.",
+    pageTitle: "GST Registration in Jaipur: Fast 3–7 Day CA Filing",
+    metaTitle: "GST Registration in Jaipur (₹1,499) | 3-7 Day CA Filing",
+    metaDescription: "Need GST registration in Jaipur? Fast 3–7 day REG-01 filing for ₹1,499. Serving Vidyadhar Nagar, Mansarovar, Vaishali Nagar & VKIA. Call +919783699635.",
+    introduction: "Looking for a new GST number near you in Jaipur for your shop, manufacturing unit, startup, or online business? KarSeva handles complete GST registration in Jaipur for ₹1,499 with typical approval in 3 to 7 working days.",
     paragraphs: [
-      "Our team of senior Chartered Accountants and GST Practitioners in Vidyadhar Nagar, Jaipur reviews all your documents beforehand to eliminate any chances of queries (Clarification notices / Form REG-03) from tax officers.",
-      "Whether you are setting up a proprietorship in Mansarovar, a boutique in Malviya Nagar, an e-commerce brand in Vaishali Nagar, or an industrial unit in Sitapura / VKIA, KarSeva provides complete assistance from application to GST certificate delivery."
+      "Our Chartered Accountants and GST specialists in Vidyadhar Nagar, Jaipur verify every document before filing to avoid REG-03 clarification queries from tax officers.",
+      "Whether you are setting up a shop in Mansarovar, a boutique in Malviya Nagar, an e-commerce store in Vaishali Nagar, or an industrial unit in Sitapura or VKIA, we handle everything from Form REG-01 submission to REG-06 certificate delivery."
     ],
     bulletTitle: "What is included in our Jaipur GST Registration package:",
     bullets: [
@@ -1498,6 +1498,39 @@ export const seoPagesData: Record<string, SEOPage> = {
       {
         question: "How long does KarSeva take to file an LUT?",
         answer: "Our team generates your LUT ARN within 24 hours of receiving the basic login details."
+      }
+    ]
+  },
+  "tax-consultant-in-mansarovar-jaipur": {
+    slug: "tax-consultant-in-mansarovar-jaipur",
+    pageTitle: "Tax Consultant in Mansarovar, Jaipur",
+    metaTitle: "Tax Consultant in Mansarovar Jaipur | ITR & GST – KarSeva",
+    metaDescription: "Need a reliable tax consultant in Mansarovar, Jaipur? GST registration (₹1,499), ITR filing (₹499), trademark & notice replies via WhatsApp or walk-in.",
+    introduction: "Looking for an experienced tax consultant in Mansarovar, Jaipur? KarSeva serves shops, coaching institutes, traders, freelancers, and salaried families across Mansarovar, New Sanganer Road, VT Road, Shipra Path, and Muhana Mandi — online via WhatsApp or in person at our Jaipur office.",
+    paragraphs: [
+      "From salaried ITR filing (₹499) and rental/coaching income returns to new GST registration (₹1,499), monthly GSTR-1/3B returns, and Income Tax notice replies, our Chartered Accountant team handles your filings accurately with transparent upfront fees.",
+      "Mansarovar clients can share documents securely on WhatsApp (+919783699635) with same-day review, or visit our main Jaipur desk at F51 Alankar Plaza, Central Spine, Vidyadhar Nagar (Monday to Saturday, 10:00–19:00) for face-to-face consultations."
+    ],
+    bulletTitle: "Tax & Compliance Services for Mansarovar, Jaipur:",
+    bullets: [
+      "Salaried, rental, coaching & business ITR filing starting at ₹499",
+      "New GST registration (₹1,499) & monthly GSTR-1 / GSTR-3B returns",
+      "Partnership firm, Pvt Ltd, LLP & Udyam MSME registration",
+      "Trademark TM-A filing (₹1,999 + govt fee) for local brands",
+      "Income Tax & GST notice replies with direct CA support"
+    ],
+    faqs: [
+      {
+        question: "Do you serve clients in Mansarovar, Jaipur without requiring an office visit?",
+        answer: "Yes. Most Mansarovar clients send PAN, Form 16, rent agreements, or invoices over WhatsApp (+919783699635) and receive their filed acknowledgement online. Walk-ins are also welcome at our Vidyadhar Nagar office."
+      },
+      {
+        question: "What are your fees for ITR filing and GST registration in Mansarovar?",
+        answer: "Salaried ITR filing starts at ₹499, new GST registration is ₹1,499, and trademark TM-A filing starts at ₹1,999 plus government fees."
+      },
+      {
+        question: "Which Mansarovar areas do you cover?",
+        answer: "We serve Mansarovar Sectors 1–9, New Sanganer Road, Shipra Path, VT Road, Kaveri Path, Madhyam Marg, and nearby areas like Pratap Nagar and Gopalpura."
       }
     ]
   }

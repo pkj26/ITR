@@ -221,6 +221,24 @@ const JAIPUR_GUIDES = [
     title: 'ITR Filing for Salaried, Rental & Coaching Income',
     summary: 'Understand whether to file ITR-3 or ITR-4 when combining tuition/coaching earnings with rental property income.',
     to: '/itr-filing-jaipur'
+  },
+  {
+    kicker: 'Jaipur · Mansarovar',
+    title: 'Tax Consultant in Mansarovar, Jaipur (ITR & GST)',
+    summary: 'WhatsApp or walk-in CA support for Mansarovar shops, coaching centres, traders & salaried residents with flat upfront fees.',
+    to: '/tax-consultant-in-mansarovar-jaipur'
+  },
+  {
+    kicker: 'Business Setup · Online',
+    title: 'Online Partnership Firm & E-Registration Guide',
+    summary: 'Partnership deed drafting, stamp duty, firm PAN card, and online Registrar of Firms (ROF) e-registration explained.',
+    to: '/partnership-firm-registration-online-india'
+  },
+  {
+    kicker: 'Company Setup · Cost',
+    title: 'Cheapest Company Registration Cost in India',
+    summary: 'Compare upfront fees for Pvt Ltd, LLP, OPC & Partnership firm registration with DSC, DIN, and PAN included.',
+    to: '/cheapest-company-registration-online-india'
   }
 ];
 
@@ -254,6 +272,16 @@ const FAQS = [
     question: 'How can I check my ITR refund status online?',
     answer:
       'Log in to the Income Tax e-Filing portal, go to e-File → Income Tax Returns → View Filed Returns, and check the status for your Assessment Year. Make sure your return is e-verified and your bank account is pre-validated. If your refund shows as failed or adjusted, our CA team can help raise a reissue or rectification request.'
+  },
+  {
+    question: 'How do I register a partnership firm online (e-registration of firms)?',
+    answer:
+      'Draft and stamp your Partnership Deed covering profit sharing, capital, and partner duties, apply for the firm PAN card, and file Form A online with the state Registrar of Firms (ROF). KarSeva handles complete deed drafting, firm PAN, and online e-firm registration end to end.'
+  },
+  {
+    question: 'Do you provide tax consultant services in Mansarovar, Jaipur?',
+    answer:
+      'Yes. We serve traders, coaching institutes, shops, and salaried taxpayers across Mansarovar (Sectors 1–9, New Sanganer Road, Shipra Path, VT Road) via WhatsApp (+919783699635) or in person at our F51 Alankar Plaza, Vidyadhar Nagar office.'
   }
 ];
 

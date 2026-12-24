@@ -300,7 +300,8 @@ function Layout({ children }: { children: React.ReactNode }) {
               All Tax Services &amp; CA Practice Areas (Jaipur &amp; Pan-India)
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-2 text-xs text-slate-300">
-              <Link to="/best-ca-near-vidyadhar-nagar-jaipur" className="hover:text-white hover:underline transition-colors">Best CA Near Me Jaipur</Link>
+              <Link to="/best-ca-near-vidyadhar-nagar-jaipur" className="hover:text-white hover:underline transition-colors">Best CA Vidyadhar Nagar</Link>
+              <Link to="/tax-consultant-in-mansarovar-jaipur" className="hover:text-white hover:underline transition-colors">Tax Consultant Mansarovar</Link>
               <Link to="/income-tax-consultant-vidyadhar-nagar-jaipur" className="hover:text-white hover:underline transition-colors">Tax Consultant Jaipur</Link>
               <Link to="/tax-consultant-vidyadhar-nagar-jaipur" className="hover:text-white hover:underline transition-colors">Tax Advisor VDN</Link>
               <Link to="/how-to-get-gst-number-for-online-business" className="hover:text-white hover:underline transition-colors">GST for Online Business</Link>
