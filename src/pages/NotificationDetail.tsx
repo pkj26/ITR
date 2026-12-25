@@ -15,6 +15,11 @@ export default function NotificationDetail() {
     return <Navigate to="/notifications" replace />;
   }
 
+  const parsedDate = new Date(notification.date);
+  const isoDatePublished = !Number.isNaN(parsedDate.getTime())
+    ? `${parsedDate.getFullYear()}-${String(parsedDate.getMonth() + 1).padStart(2, '0')}-${String(parsedDate.getDate()).padStart(2, '0')}T10:00:00+05:30`
+    : notification.date;
+
   const notificationSchema = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -24,7 +29,7 @@ export default function NotificationDetail() {
     },
     "headline": notification.title,
     "description": notification.description,
-    "datePublished": notification.date,
+    "datePublished": isoDatePublished,
     "publisher": {
       "@type": "Organization",
       "name": "KarSeva",

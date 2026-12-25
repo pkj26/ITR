@@ -16,6 +16,7 @@ const BlogDetail = lazy(() => import('./pages/BlogDetail'));
 const NotificationsList = lazy(() => import('./pages/NotificationsList'));
 const NotificationDetail = lazy(() => import('./pages/NotificationDetail'));
 const Pricing = lazy(() => import('./pages/Pricing'));
+const CalculatorPage = lazy(() => import('./pages/CalculatorPage'));
 
 import KarSevaLogo from './components/KarSevaLogo';
 
@@ -300,6 +301,11 @@ function Layout({ children }: { children: React.ReactNode }) {
               All Tax Services &amp; CA Practice Areas (Jaipur &amp; Pan-India)
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-2 text-xs text-slate-300">
+              <Link to="/income-tax-calculator" className="hover:text-white hover:underline transition-colors font-semibold text-[#FFB400]">Income Tax Calculator</Link>
+              <Link to="/gst-calculator" className="hover:text-white hover:underline transition-colors font-semibold text-[#FFB400]">GST Calculator</Link>
+              <Link to="/hra-calculator" className="hover:text-white hover:underline transition-colors font-semibold text-[#FFB400]">HRA Calculator</Link>
+              <Link to="/sip-calculator" className="hover:text-white hover:underline transition-colors font-semibold text-[#FFB400]">SIP Calculator</Link>
+              <Link to="/capital-gains-calculator" className="hover:text-white hover:underline transition-colors font-semibold text-[#FFB400]">Capital Gains Calculator</Link>
               <Link to="/best-ca-near-vidyadhar-nagar-jaipur" className="hover:text-white hover:underline transition-colors">Best CA Vidyadhar Nagar</Link>
               <Link to="/tax-consultant-in-mansarovar-jaipur" className="hover:text-white hover:underline transition-colors">Tax Consultant Mansarovar</Link>
               <Link to="/income-tax-consultant-vidyadhar-nagar-jaipur" className="hover:text-white hover:underline transition-colors">Tax Consultant Jaipur</Link>
@@ -391,10 +397,15 @@ export default function App() {
               <Route path="/disclaimer" element={<Disclaimer />} />
               <Route path="/blog" element={<BlogListing />} />
               <Route path="/blog/:slug" element={<BlogDetail />} />
+              <Route path="/income-tax-calculator" element={<CalculatorPage slug="income-tax-calculator" />} />
+              <Route path="/gst-calculator" element={<CalculatorPage slug="gst-calculator" />} />
+              <Route path="/hra-calculator" element={<CalculatorPage slug="hra-calculator" />} />
+              <Route path="/sip-calculator" element={<CalculatorPage slug="sip-calculator" />} />
+              <Route path="/capital-gains-calculator" element={<CalculatorPage slug="capital-gains-calculator" />} />
               <Route path="/notifications" element={<NotificationsList />} />
               <Route path="/notifications/:slug" element={<NotificationDetail />} />
               <Route path="/:slug" element={<SEOLandingPage />} />
-              <Route path="*" element={<Home />} />
+              <Route path="*" element={<SEOLandingPage />} />
             </Routes>
           </Suspense>
         </Layout>

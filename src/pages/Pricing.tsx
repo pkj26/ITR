@@ -20,7 +20,7 @@ const plansSalaried = [
   },
   {
     name: 'Salaried Basic',
-    price: '₹799',
+    price: '₹499',
     desc: 'Perfect for standard salary income & single Form 16.',
     features: [
       'Dedicated Tax Expert',

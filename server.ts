@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import compression from "compression";
@@ -23,13 +24,32 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    // Serve static files in production with aggressive caching
     const distPath = path.join(process.cwd(), "dist");
+
+    // Serve prerendered route HTML directly without trailing-slash redirect loops
+    app.use((req, res, next) => {
+      if (req.method !== "GET" || req.path === "/" || path.extname(req.path)) {
+        return next();
+      }
+      const cleanPath = req.path.replace(/^\/+|\/+$/g, "");
+      const candidate = path.resolve(distPath, cleanPath, "index.html");
+      // Guard against path traversal
+      if (!candidate.startsWith(distPath + path.sep)) {
+        return res.status(400).send("Bad request");
+      }
+      if (fs.existsSync(candidate)) {
+        res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+        return res.sendFile(candidate);
+      }
+      return next();
+    });
+
+    // Serve static files in production with proper caching
     app.use(express.static(distPath, {
       maxAge: '1y',
       immutable: true,
+      redirect: false,
       setHeaders: (res, filePath) => {
-        // Only cache hashed assets forever. HTML, XML, JSON, TXT should not be cached forever.
         if (filePath.endsWith('.html') || filePath.endsWith('.xml') || filePath.endsWith('.txt') || filePath.endsWith('.json')) {
           res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
         } else {
@@ -37,10 +57,11 @@ async function startServer() {
         }
       }
     }));
-    
-    // Redirect all remaining routes to index.html for React Router to handle
+
+    // Return HTTP 404 with SPA HTML for unknown routes (prevents Soft-404 indexing)
     app.get("*", (req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
+      res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+      res.status(404).sendFile(path.join(distPath, "index.html"));
     });
   }
 

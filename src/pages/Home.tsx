@@ -966,6 +966,15 @@ export default function Home() {
             {activeCalculator === 'sip' && <SIPCalculator />}
             {activeCalculator === 'capital-gains' && <CapitalGainsCalculator />}
           </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-slate-600">
+            <span className="text-slate-500">Direct calculator pages:</span>
+            <Link to="/income-tax-calculator" className="text-[#1D3557] hover:text-[#E86D24] underline">Income Tax Calculator</Link>
+            <Link to="/gst-calculator" className="text-[#1D3557] hover:text-[#E86D24] underline">GST Calculator</Link>
+            <Link to="/hra-calculator" className="text-[#1D3557] hover:text-[#E86D24] underline">HRA Calculator</Link>
+            <Link to="/sip-calculator" className="text-[#1D3557] hover:text-[#E86D24] underline">SIP Calculator</Link>
+            <Link to="/capital-gains-calculator" className="text-[#1D3557] hover:text-[#E86D24] underline">Capital Gains Calculator</Link>
+          </div>
         </div>
       </section>
 

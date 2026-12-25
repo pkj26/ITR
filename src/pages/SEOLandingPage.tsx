@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { seoPagesData, SEOPage } from '../data/seoPages';
 import SEO from '../components/SEO';
-import Home from './Home';
 import { ChevronRight, Phone, CheckCircle2, MessageSquare, ArrowRight, MapPin, Mail, Calendar } from 'lucide-react';
 
 export default function SEOLandingPage() {
@@ -18,7 +17,27 @@ export default function SEOLandingPage() {
   }, [slug]);
 
   if (!pageData) {
-    return <Home />;
+    return (
+      <main className="flex-grow bg-slate-50 py-20 text-center">
+        <SEO
+          title="Page Not Found | KarSeva"
+          description="The requested page could not be found. Browse KarSeva tax, GST, and ITR services in Jaipur and India."
+          url={`https://karseva.in/${slug || ''}`}
+          noindex={true}
+        />
+        <div className="max-w-lg mx-auto px-4">
+          <h1 className="text-3xl font-extrabold text-[#1D3557] mb-3">Page Not Found</h1>
+          <p className="text-slate-600 mb-6">
+            The service page you requested does not exist or may have moved.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link to="/" className="bg-[#1D3557] text-white px-5 py-2.5 rounded-xl font-bold text-sm">Go Home</Link>
+            <Link to="/gst-registration-services-jaipur" className="bg-white border border-slate-300 text-[#1D3557] px-5 py-2.5 rounded-xl font-bold text-sm">GST Registration Jaipur</Link>
+            <Link to="/income-tax-calculator" className="bg-white border border-slate-300 text-[#1D3557] px-5 py-2.5 rounded-xl font-bold text-sm">Income Tax Calculator</Link>
+          </div>
+        </div>
+      </main>
+    );
   }
 
   // Generate unified Service, FAQPage, BreadcrumbList, and LocalBusiness schema in Google's preferred @graph format
